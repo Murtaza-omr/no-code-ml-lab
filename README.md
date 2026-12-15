@@ -43,3 +43,5 @@ Honest limits: classification only (2–20 classes), text columns one-hot encode
 ---
 
 **الاعتماد | Credit:** المبرمج مرتضى · Programmer Mortada
+تمت ترقية لوحة التحكم الحية والتصميم والحركات المتحركة | Live dashboard, design and animation upgraded.
+أُضيف مساعد «صابونة AI» داخل التطبيق (كرة حمراء بعينين تتبعان المؤشر، يجيب عن المشروع وبياناتك الحقيقية، مع خيار ربط مفتاح AI الخاص بك) | Added the in-app «Sabouna AI» assistant (red ball with pointer-tracking eyes, answers about the project and your real data, optional connect-your-own-AI-key).

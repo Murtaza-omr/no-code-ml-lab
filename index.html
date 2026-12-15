@@ -6,80 +6,259 @@
 <title>مختبر التعلّم الآلي بدون كود | No-Code ML Lab — المبرمج مرتضى</title>
 <meta name="description" content="Train real machine-learning models in your browser from your own CSV. By Programmer Mortada / المبرمج مرتضى">
 <style>
-:root{--bg:#0b1020;--card:#141b33;--card2:#1a2342;--txt:#eef1ff;--mut:#9aa6c7;--acc:#6c8cff;--acc2:#22c7a9;--warn:#ffb84d;--bad:#ff6b7a;--line:#26305a;--r:16px}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#23306b,transparent),var(--bg);color:var(--txt)}
-.wrap{max-width:1180px;margin:auto;padding:16px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 4px}
-h1{font-size:clamp(22px,4vw,34px);margin:0}.sub{color:var(--mut);margin-top:4px;max-width:720px;line-height:1.6}
-.credit{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06121f;font-weight:800;padding:8px 14px;border-radius:999px}
-button,select,input,textarea{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-button{cursor:pointer;font-weight:700}button:hover{border-color:var(--acc)}button.primary{background:linear-gradient(135deg,var(--acc),#4a6cf7);border:none;color:#fff}
-button.good{background:linear-gradient(135deg,var(--acc2),#14957d);border:none;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
-.kpi,.card{background:rgba(20,27,51,.92);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.kpi b{font-size:26px;display:block}.kpi span{color:var(--mut);font-size:13px}
-.card{margin:14px 0}.card h2{margin:0 0 6px;font-size:19px}.hint{color:var(--mut);line-height:1.65;font-size:14px}
-textarea{width:100%;min-height:130px;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:13px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.row label{color:var(--mut);font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:13px;overflow:hidden}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:start;white-space:nowrap}
-.scroll{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:12px}
-canvas{width:100%;height:220px;background:#0e1530;border:1px solid var(--line);border-radius:12px}
-.feat{display:flex;flex-wrap:wrap;gap:8px}.feat label{background:var(--card2);border:1px solid var(--line);padding:7px 10px;border-radius:999px;font-size:13px;cursor:pointer}
-#log{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto;font-size:13px}#log li{padding:7px 0;border-bottom:1px solid var(--line);color:var(--mut)}#log b{color:var(--txt)}
-.msg{padding:12px;border-radius:12px;margin:10px 0;display:none;line-height:1.6}.msg.err{display:block;background:#3a1622;border:1px solid var(--bad)}.msg.ok{display:block;background:#0f2f2a;border:1px solid var(--acc2)}
-.pred{font-size:20px;font-weight:800}.bar{height:10px;background:#0e1530;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
-.prow{display:grid;grid-template-columns:110px 1fr 60px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
-footer{color:var(--mut);text-align:center;padding:24px;line-height:1.7}
-input[type=range]{padding:0}input[type=file]{max-width:100%}
-@media(max-width:640px){.wrap{padding:10px}button,select,input{padding:10px}.prow{grid-template-columns:80px 1fr 52px}}
+:root{--bg:#070b1a;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(148,170,255,.18);--txt:#f2f5ff;--mut:#a7b3d9;--acc:#7c8cff;--acc2:#2ee6b8;--acc3:#c084fc;--warn:#ffb84d;--bad:#ff6b7a;--r:20px;--shadow:0 18px 50px rgba(0,0,0,.42)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.55}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1000px 600px at 85% -10%,#1d2a6b 0,transparent 60%),radial-gradient(900px 550px at -10% 30%,#0b3b3a 0,transparent 55%),linear-gradient(180deg,#0a1026,#070b1a 55%,#0a0d22)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){width:46vw;height:46vw;min-width:280px;min-height:280px;background:#4a5cff;top:-14vw;inset-inline-start:-8vw;animation:drift 16s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:38vw;height:38vw;min-width:240px;min-height:240px;background:#0e9f86;top:22vh;inset-inline-end:-12vw;animation:drift 20s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){width:30vw;height:30vw;min-width:200px;min-height:200px;background:#7e3ff2;bottom:-12vw;inset-inline-start:32vw;opacity:.38;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,4vh,0) scale(1.15)}}
+.wrap{max-width:1180px;margin:auto;padding:18px 16px 8px}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.reveal{animation:rise .7s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s)}
+/* hero */
+.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:26px 24px;border-radius:26px;background:linear-gradient(135deg,rgba(124,140,255,.16),rgba(46,230,184,.07) 55%,rgba(192,132,252,.12));border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 48%,transparent 62%);transform:translateX(-120%);animation:sheen 7s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.hero-main{display:flex;gap:18px;align-items:center;min-width:min(560px,100%);flex:1}
+.neural{width:96px;height:96px;flex:none;filter:drop-shadow(0 0 14px rgba(124,140,255,.55))}
+.neural .link{stroke:rgba(148,170,255,.5);stroke-width:1.6;stroke-dasharray:4 5;animation:dash 2.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.neural .node{fill:#2ee6b8;transform-origin:center;transform-box:fill-box;animation:pulse 2.4s ease-in-out infinite}
+.neural .node.b{fill:#7c8cff}.neural .node.c{fill:#c084fc}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.45);opacity:1}}
+h1{font-size:clamp(24px,4.4vw,38px);margin:0;line-height:1.25;background:linear-gradient(90deg,#fff,#b9c6ff 45%,#2ee6b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin-top:6px;max-width:640px;line-height:1.7;font-size:15px}
+.hero-side{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.credit{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06121f;font-weight:800;padding:9px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(46,230,184,.28);transition:transform .25s}
+.credit:hover{transform:translateY(-2px) scale(1.02)}
+/* controls */
+button,select,input,textarea{font:inherit;color:var(--txt);background:rgba(16,23,48,.72);border:1px solid var(--line);border-radius:12px;padding:10px 13px;max-width:100%}
+button{cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,border-color .2s,box-shadow .2s}
+button:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+button:active{transform:translateY(0) scale(.98)}
+button.primary{background:linear-gradient(135deg,var(--acc),#4a6cf7);border:none;color:#fff;box-shadow:0 10px 26px rgba(108,140,255,.35)}
+button.good{background:linear-gradient(135deg,#17c79b,#0e8f76);border:none;color:#fff;box-shadow:0 10px 26px rgba(46,230,184,.3);font-size:16px;padding:13px 20px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button .ic,button svg{width:18px;height:18px;flex:none}
+button:hover .ic{animation:wiggle .5s ease}
+@keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg) scale(1.12)}65%{transform:rotate(7deg)}}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+#trainBtn .rocket{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#trainBtn:hover .rocket{transform:translate(3px,-4px) rotate(8deg)}
+#trainBtn.training{pointer-events:none;opacity:.92}
+#trainBtn.training .rocket{animation:launch .8s ease-in-out infinite alternate}
+@keyframes launch{from{transform:translate(0,2px)}to{transform:translate(4px,-6px) rotate(10deg)}}
+.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;opacity:0;transform:scaleY(.4);transition:opacity .3s,transform .3s;margin-top:10px;max-width:520px}
+.progress.on{opacity:1;transform:none}
+.progress i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));animation:slide 1s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(-30%)}to{transform:translateX(200%)}}
+/* dashboard */
+.dash{margin:18px 0;padding:22px;border-radius:26px;background:linear-gradient(160deg,rgba(124,140,255,.13),var(--glass) 45%,rgba(46,230,184,.06));border:1px solid rgba(148,170,255,.3);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.dash-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dash-head h2{margin:0;font-size:clamp(20px,3vw,27px);display:flex;gap:10px;align-items:center}
+.dash-head h2 .ic{width:28px;height:28px;color:var(--acc2)}
+.live{display:inline-flex;align-items:center;gap:8px;background:rgba(46,230,184,.12);border:1px solid rgba(46,230,184,.4);color:#8ff5d8;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:700}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--acc2);animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.dash-sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{position:relative;background:var(--glass2);border:1px solid var(--line);border-radius:18px;padding:16px 15px 13px;overflow:hidden;transition:transform .25s,border-color .25s}
+.kpi::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,var(--kc,var(--acc)),transparent)}
+.kpi:hover{transform:translateY(-4px);border-color:var(--kc,var(--acc))}
+.kpi .ic{color:var(--kc,var(--acc));width:22px;height:22px}
+.kpi:hover .ic{animation:wiggle .5s ease}
+.kpi b{font-size:clamp(22px,3vw,30px);display:block;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:5px}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi.hero-kpi{background:linear-gradient(140deg,rgba(46,230,184,.2),rgba(124,140,255,.14));border-color:rgba(46,230,184,.45)}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.panel{background:rgba(10,15,34,.55);border:1px solid var(--line);border-radius:18px;padding:15px;min-width:0}
+.panel h3{margin:0 0 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+.panel h3 .ic{color:var(--acc)}
+.empty-note{color:var(--mut);font-size:13px;margin:8px 0 0}
+.last-run{margin-top:14px;color:var(--mut);font-size:14px;background:rgba(255,255,255,.04);border:1px dashed var(--line);border-radius:14px;padding:11px 14px}
+.last-run b{color:var(--txt)}
+/* cards & sections */
+.card{margin:16px 0;padding:22px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);box-shadow:0 12px 36px rgba(0,0,0,.3);backdrop-filter:blur(14px);transition:border-color .25s}
+.card:hover{border-color:rgba(148,170,255,.38)}
+.card h2{margin:0 0 8px;font-size:20px;display:flex;gap:10px;align-items:center}
+.card h2 .ic{width:25px;height:25px;color:var(--acc2)}
+.card h3{font-size:15px;margin:14px 0 9px}
+.step{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc3));color:#fff;font-size:15px;box-shadow:0 6px 16px rgba(124,140,255,.4)}
+.hint{color:var(--mut);line-height:1.7;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+textarea{width:100%;min-height:130px;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:13px;resize:vertical}
+textarea:focus,select:focus,input:focus{outline:2px solid rgba(124,140,255,.65);outline-offset:1px;border-color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.row label{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:start;white-space:nowrap}
+th{color:#c6d2ff}
+tr{transition:background .2s}tbody tr:hover,tr:hover{background:rgba(124,140,255,.07)}
+.scroll{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:14px;background:rgba(8,12,28,.45)}
+canvas{width:100%;height:220px;background:rgba(8,12,28,.55);border:1px solid var(--line);border-radius:14px}
+canvas.small{height:190px}
+.feat{display:flex;flex-wrap:wrap;gap:8px}
+.feat label{background:rgba(16,23,48,.72);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.feat label:hover{transform:translateY(-2px);border-color:var(--acc2)}
+.feat label:has(input:checked){background:rgba(46,230,184,.14);border-color:rgba(46,230,184,.55);color:#c9fff0}
+#log{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto;font-size:13px}
+#log li{padding:8px 2px;border-bottom:1px solid var(--line);color:var(--mut);animation:rise .45s ease both}
+#log b{color:var(--acc2);font-variant-numeric:tabular-nums}
+.msg{padding:13px 16px;border-radius:14px;margin:14px 0;display:none;line-height:1.65;font-weight:600}
+.msg.err{display:block;background:rgba(255,107,122,.13);border:1px solid var(--bad);animation:rise .4s ease both}
+.msg.ok{display:block;background:rgba(46,230,184,.12);border:1px solid var(--acc2);animation:rise .4s ease both}
+.pred{font-size:22px;font-weight:800;animation:rise .5s ease both}
+.bar{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 12px rgba(46,230,184,.55);transition:width .9s cubic-bezier(.22,1,.36,1)}
+.prow{display:grid;grid-template-columns:120px 1fr 62px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+footer{color:var(--mut);text-align:center;padding:26px 10px 34px;line-height:1.8}
+footer .credit{display:inline-block;margin-bottom:8px}
+input[type=range]{padding:0;accent-color:var(--acc2)}
+input[type=file]{max-width:100%;font-size:13px}
+input[type=checkbox]{accent-color:var(--acc2)}
+@media(max-width:760px){.dash-grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .wrap{padding:10px 10px 4px}.hero,.dash,.card{padding:16px 14px;border-radius:20px}
+ .neural{width:64px;height:64px}.hero-main{gap:12px}.hero-side{flex-direction:row;flex-wrap:wrap}
+ .kpis{grid-template-columns:repeat(2,1fr);gap:10px}.kpi{padding:13px 12px 11px}
+ .prow{grid-template-columns:82px 1fr 54px}button.good{width:100%;justify-content:center}
+ .row{gap:8px}canvas{height:195px}canvas.small{height:175px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Sabouna AI assistant */
+.sab-btn{position:fixed;bottom:18px;inset-inline-end:18px;z-index:9999;width:64px;height:64px;border:none;border-radius:50%;background:transparent;padding:0;cursor:pointer;box-shadow:0 10px 28px rgba(220,30,45,.45);transition:transform .25s}
+.sab-btn:hover{transform:scale(1.07)}
+.sab-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sab-ball{position:relative;display:block;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a8a,#f43f4e 45%,#c40f24 100%);animation:sabBob 3.2s ease-in-out infinite}
+.sab-ball::after{content:"";position:absolute;top:9px;inset-inline-start:13px;width:18px;height:11px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-24deg)}
+.sab-eyes{position:absolute;top:23px;left:0;right:0;display:flex;justify-content:center;gap:9px;animation:sabBlink 4.6s infinite;transform-origin:center}
+.sab-eye{position:relative;width:15px;height:19px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sab-pupil{position:absolute;top:50%;left:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#191021;will-change:transform}
+@keyframes sabBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sabBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.sab-panel{position:fixed;bottom:94px;inset-inline-end:14px;z-index:9998;width:min(384px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 112px));display:flex;flex-direction:column;background:rgba(13,18,42,.97);border:1px solid rgba(148,170,255,.35);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);color:#eef1ff;opacity:0;visibility:hidden;transform:translateY(16px) scale(.97);transform-origin:bottom right;transition:opacity .28s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility .28s}
+[dir="rtl"] .sab-panel{transform-origin:bottom left}
+.sab-panel.open{opacity:1;visibility:visible;transform:none}
+.sab-head{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.sab-head .sab-mini{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a8a,#f43f4e 45%,#c40f24);display:flex;align-items:center;justify-content:center;gap:4px}
+.sab-head .sab-mini i{width:6px;height:8px;border-radius:50%;background:#fff;position:relative}
+.sab-head .sab-mini i::after{content:"";position:absolute;top:2.5px;left:1.8px;width:2.6px;height:2.6px;border-radius:50%;background:#191021}
+.sab-head h3{margin:0;font-size:16px}
+.sab-head p{margin:2px 0 0;font-size:12px;color:var(--mut)}
+.sab-close{margin-inline-start:auto;background:transparent;border:1px solid var(--line);color:#eef1ff;border-radius:10px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.sab-mode{padding:8px 15px;font-size:12px;color:#ffd9a8;background:rgba(255,184,77,.1);border-bottom:1px solid var(--line);line-height:1.55}
+.sab-mode.on{color:#b9ffe9;background:rgba(46,230,184,.1)}
+.sab-msgs{flex:1;overflow-y:auto;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.sab-msg{max-width:88%;padding:9px 12px;border-radius:15px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;animation:rise .35s ease both}
+.sab-msg.bot{align-self:flex-start;background:rgba(124,140,255,.16);border:1px solid rgba(124,140,255,.35);border-bottom-inline-start-radius:4px}
+.sab-msg.user{align-self:flex-end;background:rgba(46,230,184,.16);border:1px solid rgba(46,230,184,.4);border-bottom-inline-end-radius:4px}
+.sab-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.sab-chip{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#dbe4ff;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;transition:border-color .2s,transform .2s}
+.sab-chip:hover{border-color:#f43f4e;transform:translateY(-1px)}
+.sab-inputrow{display:flex;gap:8px;padding:11px 14px;border-top:1px solid var(--line)}
+.sab-inputrow input{flex:1;min-width:0}
+.sab-send{background:linear-gradient(135deg,#f43f4e,#c40f24);color:#fff;border:none;border-radius:12px;padding:0 17px;font-weight:700;cursor:pointer}
+.sab-settings{border-top:1px solid var(--line);padding:9px 15px 13px;font-size:12.5px}
+.sab-settings summary{cursor:pointer;color:#ffb3ba;font-weight:700}
+.sab-settings label{display:block;margin-top:9px;color:var(--mut)}
+.sab-settings input{width:100%;margin-top:4px;box-sizing:border-box}
+.sab-settings .sab-note{color:var(--mut);line-height:1.6;margin:8px 0 0}
+.sab-settings .row{margin-top:10px}
+.sab-keystate{margin-top:8px;color:#b9ffe9}
+@media(max-width:640px){.sab-btn{bottom:14px;inset-inline-end:14px;width:58px;height:58px}.sab-ball{width:58px;height:58px}.sab-eyes{top:20px}.sab-panel{bottom:84px;inset-inline-end:12px}}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wrap">
-<header>
-  <div>
-    <h1 data-i18n="title">🧠 مختبر التعلّم الآلي بدون كود</h1>
-    <div class="sub" data-i18n="subtitle">ارفع بياناتك الحقيقية (CSV)، درّب 4 نماذج ذكاء اصطناعي حقيقية داخل متصفحك، قارن دقتها، تنبّأ ببيانات جديدة وصدّر النموذج. لا تُرسل بياناتك لأي خادم.</div>
+<header class="hero reveal" style="--d:0s">
+  <div class="hero-main">
+    <svg class="neural" viewBox="0 0 100 100" aria-hidden="true">
+      <path class="link" d="M22 26 L50 18 M22 26 L50 50 M22 74 L50 50 M22 74 L50 82 M50 18 L80 34 M50 50 L80 34 M50 50 L80 68 M50 82 L80 68"/>
+      <circle class="node" cx="22" cy="26" r="6"/><circle class="node b" cx="22" cy="74" r="6" style="animation-delay:.4s"/>
+      <circle class="node c" cx="50" cy="18" r="6" style="animation-delay:.8s"/><circle class="node" cx="50" cy="50" r="7" style="animation-delay:.2s"/>
+      <circle class="node b" cx="50" cy="82" r="6" style="animation-delay:1s"/>
+      <circle class="node c" cx="80" cy="34" r="6" style="animation-delay:.6s"/><circle class="node" cx="80" cy="68" r="6" style="animation-delay:1.2s"/>
+    </svg>
+    <div>
+      <h1 data-i18n="title">مختبر التعلّم الآلي بدون كود</h1>
+      <div class="sub" data-i18n="subtitle">ارفع بياناتك الحقيقية (CSV)، درّب 4 نماذج ذكاء اصطناعي حقيقية داخل متصفحك، قارن دقتها، تنبّأ ببيانات جديدة وصدّر النموذج. لا تُرسل بياناتك لأي خادم.</div>
+    </div>
   </div>
-  <div class="row" style="margin:0">
+  <div class="hero-side">
     <span class="credit" data-i18n="credit">المبرمج مرتضى · Programmer Mortada</span>
     <button id="langBtn">English</button>
   </div>
 </header>
 
-<section class="kpis" aria-label="dashboard">
-  <div class="kpi"><b id="kRows">0</b><span data-i18n="kRows">صفوف البيانات</span></div>
-  <div class="kpi"><b id="kCols">0</b><span data-i18n="kCols">الأعمدة</span></div>
-  <div class="kpi"><b id="kClasses">—</b><span data-i18n="kClasses">فئات الهدف</span></div>
-  <div class="kpi"><b id="kMissing">—</b><span data-i18n="kMissing">قيم مفقودة %</span></div>
-  <div class="kpi"><b id="kBest">—</b><span data-i18n="kBest">أفضل دقة اختبار</span></div>
-  <div class="kpi"><b id="kTime">—</b><span data-i18n="kTime">زمن التدريب (ms)</span></div>
-  <div class="kpi"><b id="kPreds">0</b><span data-i18n="kPreds">تنبؤات أُجريت</span></div>
+<section class="dash reveal" style="--d:.08s" aria-label="dashboard">
+  <div class="dash-head">
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="dashT">لوحة التحكم الحية</span></h2>
+    <span class="live"><i></i><span id="dashStatus" data-i18n="statusNoData">بانتظار البيانات</span></span>
+  </div>
+  <p class="dash-sub" data-i18n="dashSub">مؤشرات حقيقية محسوبة لحظياً من بياناتك ونماذجك — لا أرقام تجميلية. حمّل بياناتك ودرّب لتراها تتحرك.</p>
+  <div class="kpis">
+    <div class="kpi" style="--kc:#7c8cff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><b id="kRows">0</b><span data-i18n="kRows">صفوف البيانات</span></div>
+    <div class="kpi" style="--kc:#c084fc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg><b id="kCols">0</b><span data-i18n="kCols">الأعمدة</span></div>
+    <div class="kpi" style="--kc:#ffb84d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg><b id="kClasses">—</b><span data-i18n="kClasses">فئات الهدف</span></div>
+    <div class="kpi" style="--kc:#ff6b7a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg><b id="kMissing">—</b><span data-i18n="kMissing">قيم مفقودة %</span></div>
+    <div class="kpi" style="--kc:#2ee6b8"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="12" r="2.6"/><path d="M8.3 7.3 15.7 11M8.3 16.7 15.7 13"/></svg><b id="kModels">0</b><span data-i18n="kModels">نماذج مدرّبة / جاهزة</span></div>
+    <div class="kpi hero-kpi" style="--kc:#2ee6b8"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><b id="kBest">—</b><span data-i18n="kBest">أفضل دقة اختبار</span></div>
+    <div class="kpi" style="--kc:#7c8cff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b id="kTime">—</b><span data-i18n="kTime">زمن التدريب (ms)</span></div>
+    <div class="kpi" style="--kc:#c084fc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 11l4 3 6-8"/><path d="M15 6h5v5"/></svg><b id="kPreds">0</b><span data-i18n="kPreds">تنبؤات أُجريت</span></div>
+    <div class="kpi" style="--kc:#ffb84d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><b id="kRuns">0</b><span data-i18n="kRuns">جولات تدريب منجزة</span></div>
+  </div>
+  <div class="dash-grid">
+    <div class="panel">
+      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12M10 20V6M16 20v-9M22 20H2"/></svg><span data-i18n="balance">توازن فئات الهدف</span></h3>
+      <canvas id="dashBalance" class="small" width="520" height="190"></canvas>
+      <p class="empty-note" id="dashBalanceEmpty" data-i18n="emptyDashData">لا بيانات بعد — حمّل CSV أو جرّب مثالاً لتظهر فئات الهدف الحقيقية هنا.</p>
+    </div>
+    <div class="panel">
+      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="accChart">دقة كل نموذج</span></h3>
+      <canvas id="dashAcc" class="small" width="520" height="190"></canvas>
+      <p class="empty-note" id="dashAccEmpty" data-i18n="emptyDashTrain">لم يُدرَّب أي نموذج بعد — درّب النماذج الأربعة لتظهر دقتها الحقيقية على بيانات الاختبار.</p>
+    </div>
+    <div class="panel">
+      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M5 12h14M5 20h9"/></svg><span data-i18n="logT">سجل الأحداث الحقيقي</span></h3>
+      <ul id="log"></ul>
+    </div>
+    <div class="panel">
+      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><span data-i18n="lastRunT">آخر جولة تدريب</span></h3>
+      <div class="last-run" id="lastRun" style="margin-top:0" data-i18n="neverTrained">لا جولات تدريب بعد في هذا المتصفح.</div>
+    </div>
+  </div>
 </section>
 
 <div id="msg" class="msg" role="alert"></div>
 
-<section class="card">
-  <h2 data-i18n="s1">1) بياناتك</h2>
+<section class="card reveal" style="--d:.14s">
+  <h2><span class="step">1</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span data-i18n="s1">بياناتك</span></h2>
   <p class="hint" data-i18n="s1h">الصق CSV أو ارفع ملفاً. الصف الأول أسماء الأعمدة، وعمود واحد هو الهدف (الفئة). أو جرّب بيانات مثال مُعلَّمة بوضوح للتجربة فقط، ثم استبدلها ببياناتك.</p>
   <textarea id="csv" placeholder="hours,attendance,sleep,result&#10;5,90,7,pass&#10;1,40,5,fail"></textarea>
   <div class="row">
-    <button class="primary" id="loadBtn" data-i18n="load">تحميل البيانات</button>
+    <button class="primary" id="loadBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span data-i18n="load">تحميل البيانات</span></button>
     <input type="file" id="file" accept=".csv,.txt,text/csv">
     <button id="sample1" data-i18n="sample1">مثال: نجاح الطلاب</button>
     <button id="sample2" data-i18n="sample2">مثال: شراء العميل</button>
     <button id="clearBtn" data-i18n="clear">مسح</button>
   </div>
   <div class="grid">
-    <div><h3 data-i18n="preview">معاينة البيانات</h3><div class="scroll" id="preview"><p class="hint" data-i18n="empty">لا بيانات بعد.</p></div></div>
+    <div><h3 data-i18n="preview">معاينة البيانات</h3><div class="scroll" id="preview"><p class="hint" data-i18n="empty" style="padding:10px">لا بيانات بعد.</p></div></div>
     <div><h3 data-i18n="balance">توازن فئات الهدف</h3><canvas id="balanceChart" width="520" height="220"></canvas>
-    <div id="colStats" class="hint"></div></div>
+    <div id="colStats" class="hint" style="margin-top:10px"></div></div>
   </div>
 </section>
 
-<section class="card">
-  <h2 data-i18n="s2">2) إعداد التدريب</h2>
+<section class="card reveal" style="--d:.2s">
+  <h2><span class="step">2</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg><span data-i18n="s2">إعداد التدريب</span></h2>
   <div class="row">
     <label data-i18n="target">عمود الهدف</label><select id="target"></select>
     <label><span data-i18n="testRatio">نسبة الاختبار</span> <b id="testRatioVal">25%</b></label>
@@ -91,41 +270,68 @@ input[type=range]{padding:0}input[type=file]{max-width:100%}
   </div>
   <p class="hint" data-i18n="features">الأعمدة المستخدمة كمدخلات (features):</p>
   <div class="feat" id="features"></div>
-  <div class="row"><button class="good" id="trainBtn" data-i18n="train">🚀 درّب النماذج الأربعة وقارنها</button></div>
+  <div class="row"><button class="good" id="trainBtn"><svg class="ic rocket" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15c5-4 7-9 7-13-4 0-9 2-13 7l-3 7 7-3c.6.7 1.3 1.4 2 2Z"/><circle cx="14.5" cy="9.5" r="1.8"/><path d="M5 15c-1.5.5-2.5 2-3 5 3-.5 4.5-1.5 5-3"/></svg><span id="trainLabel" data-i18n="train">درّب النماذج الأربعة وقارنها</span></button></div>
+  <div class="progress" id="trainProgress" aria-hidden="true"><i></i></div>
   <p class="hint" data-i18n="honest">بصراحة: تصنيف فقط (فئات)، يعمل محلياً بالكامل، الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود، والقيم المفقودة تُملأ بوسيط/منوال بيانات التدريب. الدقة محسوبة على بيانات اختبار لم يرها النموذج أثناء التدريب.</p>
 </section>
 
-<section class="card">
-  <h2 data-i18n="s3">3) لوحة النتائج — مقارنة النماذج</h2>
-  <div class="scroll" id="results"><p class="hint" data-i18n="noResults">درّب أولاً لتظهر النتائج الحقيقية هنا.</p></div>
+<section class="card reveal" style="--d:.26s">
+  <h2><span class="step">3</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="s3">لوحة النتائج — مقارنة النماذج</span></h2>
+  <div class="scroll" id="results"><p class="hint" data-i18n="noResults" style="padding:10px">درّب أولاً لتظهر النتائج الحقيقية هنا.</p></div>
   <div class="grid" style="margin-top:14px">
     <div><h3 data-i18n="accChart">دقة كل نموذج</h3><canvas id="accChart" width="520" height="220"></canvas></div>
     <div><h3 data-i18n="importance">أهمية المدخلات (Permutation — أفضل نموذج)</h3><canvas id="impChart" width="520" height="220"></canvas></div>
   </div>
   <h3 data-i18n="confusion">مصفوفة الالتباس (أفضل نموذج) — الصف: الحقيقي، العمود: المتوقَّع</h3>
-  <div class="scroll" id="confusion"><p class="hint">—</p></div>
+  <div class="scroll" id="confusion"><p class="hint" style="padding:10px">—</p></div>
   <div class="row">
     <label data-i18n="useModel">النموذج المستخدم للتنبؤ والتصدير</label><select id="useModel"></select>
-    <button id="exportModel" data-i18n="exportModel">⬇ تصدير النموذج JSON</button>
-    <button id="exportPreds" data-i18n="exportPreds">⬇ تصدير تنبؤات الاختبار CSV</button>
+    <button id="exportModel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span data-i18n="exportModel">تصدير النموذج JSON</span></button>
+    <button id="exportPreds"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span data-i18n="exportPreds">تصدير تنبؤات الاختبار CSV</span></button>
     <label class="hint" data-i18n="importModel">استيراد نموذج:</label><input type="file" id="importFile" accept=".json,application/json">
   </div>
 </section>
 
-<section class="card">
-  <h2 data-i18n="s4">4) تنبّأ ببيانات جديدة</h2>
+<section class="card reveal" style="--d:.32s">
+  <h2><span class="step">4</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg><span data-i18n="s4">تنبّأ ببيانات جديدة</span></h2>
   <div id="predictForm"><p class="hint" data-i18n="trainFirst">درّب نموذجاً أو استورد نموذجاً مصدَّراً أولاً.</p></div>
-  <div class="row"><button class="primary" id="predictBtn" data-i18n="predict">تنبّأ</button></div>
+  <div class="row"><button class="primary" id="predictBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i18n="predict">تنبّأ</span></button></div>
   <div id="predictOut"></div>
 </section>
 
-<section class="card">
-  <h2 data-i18n="logT">سجل الأحداث الحقيقي</h2>
-  <ul id="log"></ul>
-</section>
-
-<footer><span data-i18n="credit">المبرمج مرتضى · Programmer Mortada</span><br><span data-i18n="foot">كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.</span></footer>
+<footer class="reveal" style="--d:.38s"><span class="credit" data-i18n="credit">المبرمج مرتضى · Programmer Mortada</span><br><span data-i18n="foot">كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.</span></footer>
 </div>
+
+
+<button class="sab-btn" id="sabBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sabPanel" aria-label="افتح مساعد صابونة AI">
+  <span class="sab-ball" aria-hidden="true"><span class="sab-eyes"><span class="sab-eye"><span class="sab-pupil"></span></span><span class="sab-eye"><span class="sab-pupil"></span></span></span></span>
+</button>
+<section class="sab-panel" id="sabPanel" role="dialog" aria-modal="false" aria-labelledby="sabTitle">
+  <div class="sab-head">
+    <span class="sab-mini" aria-hidden="true"><i></i><i></i></span>
+    <div><h3 id="sabTitle" data-i18n="sabTitle">صابونة AI</h3><p data-i18n="sabSub">مساعد هذا المشروع — يجيب من بياناتك الحقيقية</p></div>
+    <button class="sab-close" id="sabClose" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="sab-mode" id="sabMode"></div>
+  <div class="sab-msgs" id="sabMsgs" aria-live="polite"></div>
+  <div class="sab-chips" id="sabChips"></div>
+  <div class="sab-inputrow">
+    <input id="sabInput" type="text" autocomplete="off">
+    <button class="sab-send" id="sabSend" type="button" data-i18n="sabSend">اسأل</button>
+  </div>
+  <details class="sab-settings" id="sabSettings">
+    <summary data-i18n="sabConnect">ربط ذكاء اصطناعي حقيقي (اختياري)</summary>
+    <p class="sab-note" data-i18n="sabConnectNote">الصق مفتاح API الخاص بك أنت فقط. يُحفظ في متصفحك وحده (localStorage) ويُرسل لمزوّد الذكاء فقط، ولا يوجد أي مفتاح جاهز داخل الكود. بدونه أبقى خبير هذا المشروع وأجيب عن أسئلته وبياناتك.</p>
+    <label><span data-i18n="sabBase">عنوان المزوّد (Base URL)</span><input id="sabBase" type="url" dir="ltr" value="https://api.openai.com/v1" autocomplete="off"></label>
+    <label><span data-i18n="sabModel">اسم النموذج</span><input id="sabModel" type="text" dir="ltr" placeholder="gpt-4o-mini" autocomplete="off"></label>
+    <label><span data-i18n="sabKey">مفتاح API الخاص بك</span><input id="sabKey" type="password" dir="ltr" autocomplete="off"></label>
+    <div class="row">
+      <button id="sabSaveKey" type="button" data-i18n="sabSaveKey">حفظ المفتاح</button>
+      <button id="sabClearKey" type="button" data-i18n="sabClearKey">مسح المفتاح</button>
+    </div>
+    <div class="sab-keystate" id="sabKeyState"></div>
+  </details>
+</section>
 
 <script>
 /*CORE_START*/
@@ -271,48 +477,104 @@ function sampleCustomers(){
 /*CORE_END*/
 
 const I18N={
-ar:{title:"🧠 مختبر التعلّم الآلي بدون كود",subtitle:"ارفع بياناتك الحقيقية (CSV)، درّب 4 نماذج ذكاء اصطناعي حقيقية داخل متصفحك، قارن دقتها، تنبّأ ببيانات جديدة وصدّر النموذج. لا تُرسل بياناتك لأي خادم.",credit:"المبرمج مرتضى · Programmer Mortada",kRows:"صفوف البيانات",kCols:"الأعمدة",kClasses:"فئات الهدف",kMissing:"قيم مفقودة %",kBest:"أفضل دقة اختبار",kTime:"زمن التدريب (ms)",kPreds:"تنبؤات أُجريت",s1:"1) بياناتك",s1h:"الصق CSV أو ارفع ملفاً. الصف الأول أسماء الأعمدة، وعمود واحد هو الهدف (الفئة). أو جرّب بيانات مثال مُعلَّمة بوضوح للتجربة فقط، ثم استبدلها ببياناتك.",load:"تحميل البيانات",sample1:"مثال: نجاح الطلاب",sample2:"مثال: شراء العميل",clear:"مسح",preview:"معاينة البيانات",balance:"توازن فئات الهدف",empty:"لا بيانات بعد.",s2:"2) إعداد التدريب",target:"عمود الهدف",testRatio:"نسبة الاختبار",seed:"البذرة",depth:"عمق الشجرة",epochs:"دورات الانحدار",features:"الأعمدة المستخدمة كمدخلات (features):",train:"🚀 درّب النماذج الأربعة وقارنها",honest:"بصراحة: تصنيف فقط (فئات)، يعمل محلياً بالكامل، الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود، والقيم المفقودة تُملأ بوسيط/منوال بيانات التدريب. الدقة محسوبة على بيانات اختبار لم يرها النموذج أثناء التدريب.",s3:"3) لوحة النتائج — مقارنة النماذج",noResults:"درّب أولاً لتظهر النتائج الحقيقية هنا.",accChart:"دقة كل نموذج",importance:"أهمية المدخلات (Permutation — أفضل نموذج)",confusion:"مصفوفة الالتباس (أفضل نموذج) — الصف: الحقيقي، العمود: المتوقَّع",useModel:"النموذج المستخدم للتنبؤ والتصدير",exportModel:"⬇ تصدير النموذج JSON",exportPreds:"⬇ تصدير تنبؤات الاختبار CSV",importModel:"استيراد نموذج:",s4:"4) تنبّأ ببيانات جديدة",trainFirst:"درّب نموذجاً أو استورد نموذجاً مصدَّراً أولاً.",predict:"تنبّأ",logT:"سجل الأحداث الحقيقي",foot:"كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.",
-model:"النموذج",acc:"الدقة",prec:"Precision",rec:"Recall",f1:"F1",loaded:"حُمّلت البيانات",rows:"صف",trained:"اكتمل التدريب",bestIs:"الأفضل",predicted:"تنبؤ",exported:"صُدّر",imported:"استُورد نموذج",cleared:"مُسحت البيانات",errFew:"تحتاج 10 صفوف على الأقل وعمودين على الأقل.",errTarget:"اختر هدفاً فيه فئتان على الأقل ولا يزيد عن 20 فئة، ومدخلاً واحداً على الأقل.",errTrain:"درّب أو استورد نموذجاً أولاً.",errParse:"تعذّر قراءة البيانات. تأكد من صيغة CSV.",sampleLoaded:"حُمّلت بيانات مثال للتجربة فقط — استبدلها ببياناتك الحقيقية.",numeric:"رقمي",categorical:"نصي",missing:"مفقود",unique:"قيم فريدة",prediction:"التنبؤ",trainRows:"تدريب",testRows:"اختبار"},
-en:{title:"🧠 No-Code Machine Learning Lab",subtitle:"Upload your real CSV, train 4 real AI models inside your browser, compare their accuracy, predict new data and export the model. Your data never leaves your device.",credit:"Programmer Mortada · المبرمج مرتضى",kRows:"Data rows",kCols:"Columns",kClasses:"Target classes",kMissing:"Missing values %",kBest:"Best test accuracy",kTime:"Training time (ms)",kPreds:"Predictions made",s1:"1) Your data",s1h:"Paste a CSV or upload a file. First row = column names; one column is the target class. Or try clearly-labelled example data, then replace it with your own.",load:"Load data",sample1:"Example: student success",sample2:"Example: customer purchase",clear:"Clear",preview:"Data preview",balance:"Target class balance",empty:"No data yet.",s2:"2) Training setup",target:"Target column",testRatio:"Test ratio",seed:"Seed",depth:"Tree depth",epochs:"Regression epochs",features:"Input columns (features):",train:"🚀 Train & compare all 4 models",honest:"Honestly: classification only, fully local, text columns are one-hot encoded (max 20 values each), missing values filled with training median/mode. Accuracy is measured on held-out test data the model never saw in training.",s3:"3) Results dashboard — model comparison",noResults:"Train first to see real results here.",accChart:"Accuracy per model",importance:"Feature importance (permutation — best model)",confusion:"Confusion matrix (best model) — row: actual, column: predicted",useModel:"Model used for prediction & export",exportModel:"⬇ Export model JSON",exportPreds:"⬇ Export test predictions CSV",importModel:"Import model:",s4:"4) Predict new data",trainFirst:"Train a model or import an exported model first.",predict:"Predict",logT:"Real event log",foot:"All computation is real and runs on your device: Logistic Regression (Softmax + Gradient Descent), CART Decision Tree (Gini), KNN, and Gaussian Naive Bayes.",
-model:"Model",acc:"Accuracy",prec:"Precision",rec:"Recall",f1:"F1",loaded:"Data loaded",rows:"rows",trained:"Training complete",bestIs:"Best",predicted:"Prediction",exported:"Exported",imported:"Model imported",cleared:"Data cleared",errFew:"Need at least 10 rows and 2 columns.",errTarget:"Pick a target with 2–20 classes and at least one feature.",errTrain:"Train or import a model first.",errParse:"Could not parse data. Check the CSV format.",sampleLoaded:"Example data loaded for trying only — replace it with your real data.",numeric:"numeric",categorical:"categorical",missing:"missing",unique:"unique",prediction:"Prediction",trainRows:"train",testRows:"test"}
+ar:{title:"مختبر التعلّم الآلي بدون كود",subtitle:"ارفع بياناتك الحقيقية (CSV)، درّب 4 نماذج ذكاء اصطناعي حقيقية داخل متصفحك، قارن دقتها، تنبّأ ببيانات جديدة وصدّر النموذج. لا تُرسل بياناتك لأي خادم.",credit:"المبرمج مرتضى · Programmer Mortada",dashT:"لوحة التحكم الحية",dashSub:"مؤشرات حقيقية محسوبة لحظياً من بياناتك ونماذجك — لا أرقام تجميلية. حمّل بياناتك ودرّب لتراها تتحرك.",statusNoData:"بانتظار البيانات",statusData:"البيانات جاهزة للتدريب",statusTrained:"النماذج مدرّبة",kRows:"صفوف البيانات",kCols:"الأعمدة",kClasses:"فئات الهدف",kMissing:"قيم مفقودة %",kModels:"نماذج مدرّبة / جاهزة",kBest:"أفضل دقة اختبار",kTime:"زمن التدريب (ms)",kPreds:"تنبؤات أُجريت",kRuns:"جولات تدريب منجزة",emptyDashData:"لا بيانات بعد — حمّل CSV أو جرّب مثالاً لتظهر فئات الهدف الحقيقية هنا.",emptyDashTrain:"لم يُدرَّب أي نموذج بعد — درّب النماذج الأربعة لتظهر دقتها الحقيقية على بيانات الاختبار.",lastRunT:"آخر جولة تدريب",neverTrained:"لا جولات تدريب بعد في هذا المتصفح.",lastRunAt:"آخر تدريب",onRows:"على",trainingNow:"جارٍ التدريب…",s1:"بياناتك",s1h:"الصق CSV أو ارفع ملفاً. الصف الأول أسماء الأعمدة، وعمود واحد هو الهدف (الفئة). أو جرّب بيانات مثال مُعلَّمة بوضوح للتجربة فقط، ثم استبدلها ببياناتك.",load:"تحميل البيانات",sample1:"مثال: نجاح الطلاب",sample2:"مثال: شراء العميل",clear:"مسح",preview:"معاينة البيانات",balance:"توازن فئات الهدف",empty:"لا بيانات بعد.",s2:"إعداد التدريب",target:"عمود الهدف",testRatio:"نسبة الاختبار",seed:"البذرة",depth:"عمق الشجرة",epochs:"دورات الانحدار",features:"الأعمدة المستخدمة كمدخلات (features):",train:"درّب النماذج الأربعة وقارنها",honest:"بصراحة: تصنيف فقط (فئات)، يعمل محلياً بالكامل، الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود، والقيم المفقودة تُملأ بوسيط/منوال بيانات التدريب. الدقة محسوبة على بيانات اختبار لم يرها النموذج أثناء التدريب.",s3:"لوحة النتائج — مقارنة النماذج",noResults:"درّب أولاً لتظهر النتائج الحقيقية هنا.",accChart:"دقة كل نموذج",importance:"أهمية المدخلات (Permutation — أفضل نموذج)",confusion:"مصفوفة الالتباس (أفضل نموذج) — الصف: الحقيقي، العمود: المتوقَّع",useModel:"النموذج المستخدم للتنبؤ والتصدير",exportModel:"تصدير النموذج JSON",exportPreds:"تصدير تنبؤات الاختبار CSV",importModel:"استيراد نموذج:",s4:"تنبّأ ببيانات جديدة",trainFirst:"درّب نموذجاً أو استورد نموذجاً مصدَّراً أولاً.",predict:"تنبّأ",logT:"سجل الأحداث الحقيقي",foot:"كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.",
+model:"النموذج",acc:"الدقة",prec:"Precision",rec:"Recall",f1:"F1",loaded:"حُمّلت البيانات",rows:"صف",trained:"اكتمل التدريب",bestIs:"الأفضل",predicted:"تنبؤ",exported:"صُدّر",imported:"استُورد نموذج",cleared:"مُسحت البيانات",errFew:"تحتاج 10 صفوف على الأقل وعمودين على الأقل.",errTarget:"اختر هدفاً فيه فئتان على الأقل ولا يزيد عن 20 فئة، ومدخلاً واحداً على الأقل.",errTrain:"درّب أو استورد نموذجاً أولاً.",errParse:"تعذّر قراءة البيانات. تأكد من صيغة CSV.",sampleLoaded:"حُمّلت بيانات مثال للتجربة فقط — استبدلها ببياناتك الحقيقية.",numeric:"رقمي",categorical:"نصي",missing:"مفقود",unique:"قيم فريدة",prediction:"التنبؤ",trainRows:"تدريب",testRows:"اختبار",sabTitle:"صابونة AI",sabSub:"مساعد هذا المشروع — يجيب من بياناتك الحقيقية",sabOpen:"افتح مساعد صابونة AI",sabClose:"إغلاق مساعد صابونة AI",sabPlaceholder:"اسألني عن المشروع أو بياناتك…",sabSend:"اسأل",sabModeLocal:"وضع خبير المشروع: أجيب عن هذا المختبر وبياناتك الحالية من قاعدة معرفة مكتوبة وحسابات حقيقية. لأسئلة عامة، اربط مفتاح API الخاص بك بالأسفل.",sabModeAI:"متصل بمزوّد الذكاء بمفتاحك الخاص: أسئلة المشروع وبياناتك أجيبها محلياً بدقة، والأسئلة العامة تذهب لمزوّدك.",sabConnect:"ربط ذكاء اصطناعي حقيقي (اختياري)",sabConnectNote:"الصق مفتاح API الخاص بك أنت فقط. يُحفظ في متصفحك وحده (localStorage) ويُرسل لمزوّد الذكاء فقط، ولا يوجد أي مفتاح جاهز داخل الكود. بدونه أبقى خبير هذا المشروع وأجيب عن أسئلته وبياناتك.",sabBase:"عنوان المزوّد (Base URL)",sabModel:"اسم النموذج",sabKey:"مفتاح API الخاص بك",sabSaveKey:"حفظ المفتاح",sabClearKey:"مسح المفتاح",sabKeySaved:"المفتاح محفوظ في متصفحك: ••••",sabKeyNone:"لا مفتاح محفوظ.",sabKeyCleared:"مُسح المفتاح من متصفحك.",sabThinking:"جارٍ سؤال مزوّد الذكاء…",sabAiError:"تعذّر الاتصال بمزوّد الذكاء",sabHello:"أهلاً! أنا صابونة AI، مساعد مختبر التعلّم الآلي هذا. اسألني كيف تستخدم أي ميزة، أو عن بياناتك الحالية مثل: كم صف عندي؟ ما أفضل نموذج؟"},
+en:{title:"No-Code Machine Learning Lab",subtitle:"Upload your real CSV, train 4 real AI models inside your browser, compare their accuracy, predict new data and export the model. Your data never leaves your device.",credit:"Programmer Mortada · المبرمج مرتضى",dashT:"Live Dashboard",dashSub:"Real indicators computed live from your data and models — no decorative numbers. Load data and train to watch them move.",statusNoData:"Waiting for data",statusData:"Data ready to train",statusTrained:"Models trained",kRows:"Data rows",kCols:"Columns",kClasses:"Target classes",kMissing:"Missing values %",kModels:"Models trained / ready",kBest:"Best test accuracy",kTime:"Training time (ms)",kPreds:"Predictions made",kRuns:"Training runs completed",emptyDashData:"No data yet — load a CSV or try an example to see the real target classes here.",emptyDashTrain:"No model trained yet — train the 4 models to see their real held-out test accuracy.",lastRunT:"Last training run",neverTrained:"No training runs yet in this browser.",lastRunAt:"Last trained",onRows:"on",trainingNow:"Training…",s1:"Your data",s1h:"Paste a CSV or upload a file. First row = column names; one column is the target class. Or try clearly-labelled example data, then replace it with your own.",load:"Load data",sample1:"Example: student success",sample2:"Example: customer purchase",clear:"Clear",preview:"Data preview",balance:"Target class balance",empty:"No data yet.",s2:"Training setup",target:"Target column",testRatio:"Test ratio",seed:"Seed",depth:"Tree depth",epochs:"Regression epochs",features:"Input columns (features):",train:"Train & compare all 4 models",honest:"Honestly: classification only, fully local, text columns are one-hot encoded (max 20 values each), missing values filled with training median/mode. Accuracy is measured on held-out test data the model never saw in training.",s3:"Results dashboard — model comparison",noResults:"Train first to see real results here.",accChart:"Accuracy per model",importance:"Feature importance (permutation — best model)",confusion:"Confusion matrix (best model) — row: actual, column: predicted",useModel:"Model used for prediction & export",exportModel:"Export model JSON",exportPreds:"Export test predictions CSV",importModel:"Import model:",s4:"Predict new data",trainFirst:"Train a model or import an exported model first.",predict:"Predict",logT:"Real event log",foot:"All computation is real and runs on your device: Logistic Regression (Softmax + Gradient Descent), CART Decision Tree (Gini), KNN, and Gaussian Naive Bayes.",
+model:"Model",acc:"Accuracy",prec:"Precision",rec:"Recall",f1:"F1",loaded:"Data loaded",rows:"rows",trained:"Training complete",bestIs:"Best",predicted:"Prediction",exported:"Exported",imported:"Model imported",cleared:"Data cleared",errFew:"Need at least 10 rows and 2 columns.",errTarget:"Pick a target with 2–20 classes and at least one feature.",errTrain:"Train or import a model first.",errParse:"Could not parse data. Check the CSV format.",sampleLoaded:"Example data loaded for trying only — replace it with your real data.",numeric:"numeric",categorical:"categorical",missing:"missing",unique:"unique",prediction:"Prediction",trainRows:"train",testRows:"test",sabTitle:"Sabouna AI",sabSub:"This project's assistant — answers from your real data",sabOpen:"Open the Sabouna AI assistant",sabClose:"Close the Sabouna AI assistant",sabPlaceholder:"Ask me about the project or your data…",sabSend:"Ask",sabModeLocal:"Project-expert mode: I answer about this lab and your current data from a written knowledge base and real computations. For general questions, connect your own API key below.",sabModeAI:"Connected to your AI provider with your own key: project and data questions I answer locally and exactly; general questions go to your provider.",sabConnect:"Connect real AI (optional)",sabConnectNote:"Paste only your OWN API key. It is stored only in your browser (localStorage) and sent only to the AI provider; no ready-made key exists in the code. Without it I stay this project's expert and answer about it and your data.",sabBase:"Provider base URL",sabModel:"Model name",sabKey:"Your own API key",sabSaveKey:"Save key",sabClearKey:"Remove key",sabKeySaved:"Key saved in your browser: ••••",sabKeyNone:"No key saved.",sabKeyCleared:"Key removed from your browser.",sabThinking:"Asking your AI provider…",sabAiError:"Could not reach the AI provider",sabHello:"Hi! I am Sabouna AI, the assistant of this ML lab. Ask me how to use any feature, or about your current data, e.g. how many rows do I have? What is the best model?"}
 };
 const MODEL_NAMES={logreg:{ar:"الانحدار اللوجستي",en:"Logistic Regression"},tree:{ar:"شجرة القرار",en:"Decision Tree"},knn:{ar:"KNN الجيران",en:"K-Nearest Neighbors"},nb:{ar:"Naive Bayes",en:"Gaussian Naive Bayes"}};
 let lang=localStorage.getItem("mllab-lang")||"ar";
 let data={headers:[],rows:[]},trained=null,predCount=+(localStorage.getItem("mllab-preds")||0);
+let runCount=+(localStorage.getItem("mllab-runs")||0);
+let lastRun=null;try{lastRun=JSON.parse(localStorage.getItem("mllab-last-run")||"null")}catch(e){lastRun=null}
 const $=id=>document.getElementById(id);
 const t=k=>I18N[lang][k]||k;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reducedMotion=()=>window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function logEvent(txt){const li=document.createElement("li");li.innerHTML=`<b>${new Date().toLocaleTimeString()}</b> ${esc(txt)}`;$("log").prepend(li)}
 function showMsg(txt,ok){const m=$("msg");m.textContent=txt;m.className="msg "+(ok?"ok":"err")}
+/* animated KPI counter to a real value; fmt formats the intermediate number */
+function setKPI(id,value,fmt){
+  const el=$(id);fmt=fmt||(v=>String(Math.round(v)));
+  if(value===null||value===undefined||!isFinite(value)){el.textContent="—";el.dataset.v="";return}
+  const from=parseFloat(el.dataset.v);el.dataset.v=value;
+  if(reducedMotion()||!isFinite(from)||from===value){el.textContent=fmt(value);return}
+  const t0=performance.now(),dur=650;
+  (function step(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=fmt(from+(value-from)*e);
+    if(p<1&&parseFloat(el.dataset.v)===value)requestAnimationFrame(step)})(t0);
+}
 function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
   $("langBtn").textContent=lang==="ar"?"English":"العربية";
   localStorage.setItem("mllab-lang",lang);
-  if(data.rows.length)renderData(); if(trained)renderResults();
+  if(data.rows.length)renderData(); else updateDashboard();
+  if(trained)renderResults();
+  if(typeof sabApplyLang==="function")sabApplyLang();
 }
 function drawBars(canvas,labels,values,color){
-  const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);
-  if(!labels.length){ctx.fillStyle="#9aa6c7";ctx.font="16px sans-serif";ctx.fillText("—",20,40);return}
-  const max=Math.max(...values,0.0001),bw=Math.min(90,(W-40)/labels.length-14);
-  labels.forEach((lb,i)=>{const h=(H-70)*(values[i]/max),x=30+i*((W-40)/labels.length),y=H-45-h;
-    ctx.fillStyle=color||"#6c8cff";ctx.beginPath();ctx.roundRect(x,y,bw,h,6);ctx.fill();
-    ctx.fillStyle="#eef1ff";ctx.font="bold 13px sans-serif";ctx.textAlign="center";
-    ctx.fillText(values[i]<=1?(values[i]*100).toFixed(1)+"%":String(values[i]),x+bw/2,y-6);
-    ctx.fillStyle="#9aa6c7";ctx.font="12px sans-serif";
-    const label=String(lb).length>14?String(lb).slice(0,13)+"…":String(lb);
-    ctx.fillText(label,x+bw/2,H-22);});
+  const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+  const render=prog=>{
+    ctx.clearRect(0,0,W,H);
+    if(!labels.length){ctx.fillStyle="#8b99c4";ctx.font="16px sans-serif";ctx.textAlign="start";ctx.fillText("—",20,40);return}
+    const max=Math.max(...values,0.0001),slot=(W-40)/labels.length,bw=Math.min(90,slot-14);
+    labels.forEach((lb,i)=>{
+      const e=1-Math.pow(1-prog,3),h=(H-70)*(values[i]/max)*e,x=30+i*slot+(slot-14-bw)/2,y=H-45-h;
+      const g=ctx.createLinearGradient(0,y,0,H-45);g.addColorStop(0,color||"#7c8cff");g.addColorStop(1,"rgba(46,230,184,.25)");
+      ctx.fillStyle=g;ctx.shadowColor=color||"#7c8cff";ctx.shadowBlur=10;
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(x,y,bw,Math.max(h,2),6);else ctx.rect(x,y,bw,Math.max(h,2));
+      ctx.fill();ctx.shadowBlur=0;
+      ctx.fillStyle="#eef1ff";ctx.font="bold 13px sans-serif";ctx.textAlign="center";
+      ctx.fillText(values[i]<=1?(values[i]*100).toFixed(1)+"%":String(values[i]),x+bw/2,y-6);
+      ctx.fillStyle="#a7b3d9";ctx.font="12px sans-serif";
+      const label=String(lb).length>14?String(lb).slice(0,13)+"…":String(lb);
+      ctx.fillText(label,x+bw/2,H-22);});
+  };
+  if(reducedMotion()||!labels.length){render(1);return}
+  const t0=performance.now(),dur=750;
+  (function step(now){const p=Math.min(1,(now-t0)/dur);render(p);if(p<1)requestAnimationFrame(step)})(t0);
 }
 function classCounts(rows,target){const c={};rows.forEach(r=>c[r[target]]=(c[r[target]]||0)+1);return c}
-function renderData(){
-  $("kRows").textContent=data.rows.length;$("kCols").textContent=data.headers.length;
+function dashboardState(){
   const total=data.rows.length*data.headers.length;
   const miss=data.rows.reduce((a,r)=>a+data.headers.filter(h=>r[h]==="").length,0);
-  $("kMissing").textContent=total?(100*miss/total).toFixed(1)+"%":"—";
+  const target=$("target").value;
+  const counts=target&&data.rows.length?classCounts(data.rows,target):{};
+  const keys=trained?Object.keys(trained.results):[];
+  const hasAcc=!!(trained&&trained.ms!==undefined);
+  return{rows:data.rows.length,cols:data.headers.length,classes:Object.keys(counts).length,
+    missingPct:total?100*miss/total:null,counts,models:keys.length,
+    bestAcc:hasAcc?trained.results[trained.best].metrics.accuracy:null,
+    ms:hasAcc?trained.ms:null,preds:predCount,runs:runCount,lastRun};
+}
+function updateDashboard(){
+  const s=dashboardState();
+  setKPI("kRows",s.rows);setKPI("kCols",s.cols);
+  setKPI("kClasses",s.classes||null);
+  setKPI("kMissing",s.missingPct,v=>v.toFixed(1)+"%");
+  setKPI("kModels",s.models);
+  setKPI("kBest",s.bestAcc===null?null:s.bestAcc*100,v=>v.toFixed(1)+"%");
+  setKPI("kTime",s.ms);
+  setKPI("kPreds",s.preds);setKPI("kRuns",s.runs);
+  $("dashStatus").textContent=t(s.models&&s.bestAcc!==null?"statusTrained":(s.rows?"statusData":"statusNoData"));
+  const cl=Object.keys(s.counts);
+  drawBars($("dashBalance"),cl,cl.map(k=>s.counts[k]),"#2ee6b8");
+  $("dashBalanceEmpty").style.display=cl.length?"none":"block";
+  const keys=trained&&trained.ms!==undefined?Object.keys(trained.results):[];
+  drawBars($("dashAcc"),keys.map(k=>MODEL_NAMES[k][lang]),keys.map(k=>trained.results[k].metrics.accuracy),"#7c8cff");
+  $("dashAccEmpty").style.display=keys.length?"none":"block";
+  const lr=$("lastRun");
+  if(lastRun&&lastRun.best){
+    lr.removeAttribute("data-i18n");
+    lr.innerHTML=`<b>${t("lastRunAt")}:</b> ${esc(new Date(lastRun.time).toLocaleString())} · <b>${t("bestIs")}:</b> ${esc(MODEL_NAMES[lastRun.best]?MODEL_NAMES[lastRun.best][lang]:lastRun.best)} ${(lastRun.acc*100).toFixed(1)}% · ${lastRun.ms}ms · ${t("onRows")} ${lastRun.rows} ${t("rows")} · ${t("kRuns")}: ${runCount}`;
+  }else{lr.setAttribute("data-i18n","neverTrained");lr.textContent=t("neverTrained")}
+}
+function renderData(){
   const target=$("target").value;
   const counts=target?classCounts(data.rows,target):{};
-  $("kClasses").textContent=Object.keys(counts).length||"—";
-  drawBars($("balanceChart"),Object.keys(counts),Object.values(counts),"#22c7a9");
+  drawBars($("balanceChart"),Object.keys(counts),Object.values(counts),"#2ee6b8");
   const head="<tr>"+data.headers.map(h=>`<th>${esc(h)}</th>`).join("")+"</tr>";
   const body=data.rows.slice(0,12).map(r=>"<tr>"+data.headers.map(h=>`<td>${esc(r[h])}</td>`).join("")+"</tr>").join("");
   $("preview").innerHTML=`<table>${head}${body}</table>`;
@@ -321,7 +583,7 @@ function renderData(){
     const type=non.length&&non.filter(isNum).length/non.length>=0.8?t("numeric"):t("categorical");
     return `${esc(h)}: ${type} · ${new Set(non).size} ${t("unique")} · ${vals.length-non.length} ${t("missing")}`;
   }).join("<br>");
-  renderFeatures();
+  renderFeatures();updateDashboard();
 }
 function renderFeatures(){
   const target=$("target").value;
@@ -334,13 +596,28 @@ function loadData(text,source){
   data=parsed;
   $("target").innerHTML=data.headers.map(h=>`<option>${esc(h)}</option>`).join("");
   $("target").value=data.headers[data.headers.length-1];
-  trained=null;$("kBest").textContent="—";$("kTime").textContent="—";renderData();
+  trained=null;renderData();
   try{localStorage.setItem("mllab-csv",text.slice(0,400000))}catch(e){}
   showMsg(`${t("loaded")}: ${data.rows.length} ${t("rows")} × ${data.headers.length}`,true);
   logEvent(`${t("loaded")} (${source}): ${data.rows.length} ${t("rows")}`);
   return true;
 }
 function trainAll(){
+  const btn=$("trainBtn");
+  if(btn.classList.contains("training"))return;
+  btn.classList.add("training");btn.disabled=true;
+  $("trainProgress").classList.add("on");
+  $("trainLabel").removeAttribute("data-i18n");$("trainLabel").textContent=t("trainingNow");
+  /* let the loading animation paint before the synchronous training runs */
+  setTimeout(()=>{
+    try{trainAllCore()}finally{
+      btn.classList.remove("training");btn.disabled=false;
+      $("trainProgress").classList.remove("on");
+      $("trainLabel").setAttribute("data-i18n","train");$("trainLabel").textContent=t("train");
+    }
+  },reducedMotion()?0:90);
+}
+function trainAllCore(){
   if(!data.rows.length){showMsg(t("errParse"));return}
   const target=$("target").value;
   const features=[...document.querySelectorAll(".featChk:checked")].map(c=>c.value);
@@ -367,7 +644,6 @@ function trainAll(){
   }
   const ms=Math.round(performance.now()-t0);
   const best=Object.keys(results).sort((a,b)=>results[b].metrics.accuracy-results[a].metrics.accuracy)[0];
-  // permutation importance of best model, grouped by original feature
   const groups=[];let pos=0;
   enc.cols.forEach(c=>{const n=c.type==="numeric"?1:c.cats.length;groups.push({name:c.name,idx:[...Array(n).keys()].map(i=>pos+i)});pos+=n});
   const baseAcc=results[best].metrics.accuracy,rnd=mulberry32(seed+99);
@@ -380,10 +656,12 @@ function trainAll(){
     return{name:g.name,drop:Math.max(0,baseAcc-metrics(yte,pred,classes.length).accuracy)};
   }).sort((a,b)=>b.drop-a.drop);
   trained={target,features,classes,enc,results,best,importance,test,yte,trainCount:train.length,ms};
-  $("kBest").textContent=(baseAcc*100).toFixed(1)+"%";$("kTime").textContent=ms;
+  runCount++;localStorage.setItem("mllab-runs",runCount);
+  lastRun={time:Date.now(),best,acc:baseAcc,ms,rows:rows.length};
+  try{localStorage.setItem("mllab-last-run",JSON.stringify(lastRun))}catch(e){}
   $("useModel").innerHTML=Object.keys(models).map(k=>`<option value="${k}">${MODEL_NAMES[k][lang]}</option>`).join("");
   $("useModel").value=best;
-  renderResults();renderPredictForm();
+  renderResults();renderPredictForm();updateDashboard();
   showMsg(`${t("trained")} · ${t("trainRows")} ${train.length} / ${t("testRows")} ${test.length} · ${t("bestIs")}: ${MODEL_NAMES[best][lang]} ${(baseAcc*100).toFixed(1)}%`,true);
   logEvent(`${t("trained")}: ${t("bestIs")} ${MODEL_NAMES[best][lang]} ${(baseAcc*100).toFixed(1)}% (${ms}ms)`);
 }
@@ -392,12 +670,13 @@ function renderResults(){
   const keys=Object.keys(trained.results);
   $("results").innerHTML=`<table><tr><th>${t("model")}</th><th>${t("acc")}</th><th>${t("prec")}</th><th>${t("rec")}</th><th>${t("f1")}</th></tr>`+
     keys.map(k=>{const m=trained.results[k].metrics;
-      return`<tr${k===trained.best?' style="background:#12312b;font-weight:700"':""}><td>${MODEL_NAMES[k][lang]}${k===trained.best?" 🏆":""}</td><td>${(m.accuracy*100).toFixed(1)}%</td><td>${m.precision.toFixed(3)}</td><td>${m.recall.toFixed(3)}</td><td>${m.f1.toFixed(3)}</td></tr>`}).join("")+"</table>";
-  drawBars($("accChart"),keys.map(k=>MODEL_NAMES[k][lang]),keys.map(k=>trained.results[k].metrics.accuracy));
+      return`<tr${k===trained.best?' style="background:rgba(46,230,184,.14);font-weight:700"':""}><td>${MODEL_NAMES[k][lang]}${k===trained.best?" ★":""}</td><td>${(m.accuracy*100).toFixed(1)}%</td><td>${m.precision.toFixed(3)}</td><td>${m.recall.toFixed(3)}</td><td>${m.f1.toFixed(3)}</td></tr>`}).join("")+"</table>";
+  drawBars($("accChart"),keys.map(k=>MODEL_NAMES[k][lang]),keys.map(k=>trained.results[k].metrics.accuracy),"#7c8cff");
   drawBars($("impChart"),trained.importance.map(i=>i.name),trained.importance.map(i=>i.drop),"#ffb84d");
   const conf=trained.results[trained.best].metrics.confusion;
   $("confusion").innerHTML="<table><tr><th></th>"+trained.classes.map(c=>`<th>${esc(c)}</th>`).join("")+"</tr>"+
-    conf.map((row,i)=>`<tr><th>${esc(trained.classes[i])}</th>`+row.map((v,j)=>`<td${i===j?' style="background:#12312b;font-weight:800"':""}>${v}</td>`).join("")+"</tr>").join("")+"</table>";
+    conf.map((row,i)=>`<tr><th>${esc(trained.classes[i])}</th>`+row.map((v,j)=>`<td${i===j?' style="background:rgba(46,230,184,.16);font-weight:800"':""}>${v}</td>`).join("")+"</tr>").join("")+"</table>";
+  updateDashboard();
 }
 function activeBundle(){
   if(!trained)return null;
@@ -416,9 +695,12 @@ function doPredict(){
   const row={};b.features.forEach(f=>{const el=document.getElementById("pf-"+f);row[f]=el?el.value:""});
   const p=predictProba(b.model,encodeRow(b.enc,row),b.classes.length);
   const best=p.indexOf(Math.max(...p));
-  predCount++;localStorage.setItem("mllab-preds",predCount);$("kPreds").textContent=predCount;
+  predCount++;localStorage.setItem("mllab-preds",predCount);updateDashboard();
   $("predictOut").innerHTML=`<p class="pred">${t("prediction")}: ${esc(b.classes[best])} (${(p[best]*100).toFixed(1)}%)</p>`+
-    b.classes.map((c,i)=>`<div class="prow"><span>${esc(c)}</span><div class="bar"><i style="width:${(p[i]*100).toFixed(1)}%"></i></div><span>${(p[i]*100).toFixed(1)}%</span></div>`).join("");
+    b.classes.map((c,i)=>`<div class="prow"><span>${esc(c)}</span><div class="bar"><i data-w="${(p[i]*100).toFixed(1)}"></i></div><span>${(p[i]*100).toFixed(1)}%</span></div>`).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll("#predictOut .bar i").forEach(el=>el.style.width=el.dataset.w+"%");
+  }));
   logEvent(`${t("predicted")} (${MODEL_NAMES[b.key][lang]}): ${b.classes[best]} ${(p[best]*100).toFixed(1)}%`);
 }
 function download(name,content,type){
@@ -431,8 +713,8 @@ $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(txt=
 $("sample1").onclick=()=>{$("csv").value=sampleStudents();if(loadData($("csv").value,"sample"))showMsg(t("sampleLoaded"),true)};
 $("sample2").onclick=()=>{$("csv").value=sampleCustomers();if(loadData($("csv").value,"sample"))showMsg(t("sampleLoaded"),true)};
 $("clearBtn").onclick=()=>{data={headers:[],rows:[]};trained=null;$("csv").value="";localStorage.removeItem("mllab-csv");
-  $("kRows").textContent=0;$("kCols").textContent=0;$("kClasses").textContent="—";$("kMissing").textContent="—";$("kBest").textContent="—";$("kTime").textContent="—";
-  $("preview").innerHTML=`<p class="hint">${t("empty")}</p>`;$("features").innerHTML="";$("target").innerHTML="";logEvent(t("cleared"))};
+  $("preview").innerHTML=`<p class="hint" style="padding:10px">${t("empty")}</p>`;$("features").innerHTML="";$("target").innerHTML="";
+  $("colStats").innerHTML="";drawBars($("balanceChart"),[],[]);updateDashboard();logEvent(t("cleared"))};
 $("target").onchange=renderData;
 $("testRatio").oninput=e=>$("testRatioVal").textContent=e.target.value+"%";
 $("trainBtn").onclick=trainAll;
@@ -451,9 +733,278 @@ $("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().the
     trained={target:j.target,features:j.features,classes:j.classes,enc:j.encoder,best:j.modelType,importance:[],
       results:{[j.modelType]:{model:j.model,metrics:{accuracy:0,precision:0,recall:0,f1:0,confusion:j.classes.map(()=>j.classes.map(()=>0))},pred:[]}},test:[],yte:[]};
     $("useModel").innerHTML=`<option value="${j.modelType}">${MODEL_NAMES[j.modelType][lang]}</option>`;
-    $("kBest").textContent="—";$("kTime").textContent="—";renderPredictForm();showMsg(`${t("imported")}: ${MODEL_NAMES[j.modelType][lang]}`,true);logEvent(`${t("imported")}: ${f.name}`);
+    renderPredictForm();updateDashboard();showMsg(`${t("imported")}: ${MODEL_NAMES[j.modelType][lang]}`,true);logEvent(`${t("imported")}: ${f.name}`);
   }catch(err){showMsg(t("errParse"))}})};
-$("kPreds").textContent=predCount;
+/* ===== Sabouna AI assistant: project knowledge base + live-data answers + optional own-key AI ===== */
+function sabNorm(q){return String(q||"").toLowerCase().replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim()}
+const SAB_KB=[
+["about",["ما هذا المشروع","عن المشروع","ما هو المختبر","فكره المشروع","what is this","about this project","what does this app do","this project"],
+"هذا مختبر تعلّم آلي بدون كود من المبرمج مرتضى: ترفع بيانات CSV حقيقية، وتدرّب 4 نماذج تصنيف حقيقية داخل متصفحك (انحدار لوجستي، شجرة قرار، KNN، Naive Bayes)، وتقارن دقتها على بيانات اختبار لم ترها، ثم تتنبأ ببيانات جديدة وتصدّر النموذج. كل شيء محلي ولا تُرسل بياناتك لأي خادم.",
+"This is a no-code machine-learning lab by Programmer Mortada: upload real CSV data, train 4 real classification models in your browser (Logistic Regression, Decision Tree, KNN, Gaussian Naive Bayes), compare them on held-out test data, predict new data and export the model. Everything is local; your data is never sent to a server."],
+["load",["كيف احمل","كيف ارفع","تحميل البيانات","رفع ملف","الصق","صيغه csv","ملف csv","how to load","how do i load","upload data","load data","csv file","paste data"],
+"في قسم «بياناتك»: الصق نص CSV في المربع أو ارفع ملفاً ثم اضغط «تحميل البيانات». الصف الأول أسماء الأعمدة، وعمود واحد هو الهدف (الفئة). تحتاج 10 صفوف وعمودين على الأقل. تُحفظ نسخة في متصفحك لتعود كما هي عند إعادة الفتح.",
+"In the 'Your data' section: paste CSV text into the box or upload a file, then click 'Load data'. The first row is column names and one column is the target class. You need at least 10 rows and 2 columns. A copy is kept in your browser so it returns on reload."],
+["samples",["بيانات مثال","المثالين","مثال الطلاب","مثال العميل","تجربه سريعه","example data","sample data","student example","customer example","try an example"],
+"زرّا «مثال: نجاح الطلاب» و«مثال: شراء العميل» يحمّلان بيانات تجريبية مُعلَّمة بوضوح للتجربة فقط، لترى التدريب والنتائج فوراً. بعدها استبدلها ببياناتك الحقيقية من مربع CSV أو رفع ملف.",
+"The 'Example: student success' and 'Example: customer purchase' buttons load clearly-labelled demo data just for trying, so you can see training and results instantly. Then replace it with your own real data via the CSV box or file upload."],
+["target",["عمود الهدف","اختيار الهدف","المدخلات","features","اختر الاعمده","target column","choose the target","input columns","which columns"],
+"في «إعداد التدريب» اختر عمود الهدف: الفئة التي تريد توقعها (2 إلى 20 فئة). ثم علّم على الأعمدة المدخلة (features) التي سيتعلم منها النموذج — عادة كل الأعمدة عدا الهدف وأي عمود يكشف الإجابة مباشرة. الأعمدة النصية تُحوَّل One-Hot تلقائياً.",
+"In 'Training setup' pick the target column: the class you want to predict (2–20 classes). Then tick the feature columns the model learns from — usually everything except the target and any column that directly leaks the answer. Text columns are one-hot encoded automatically."],
+["train",["كيف ادرب","تدريب النماذج","ابدأ التدريب","زر التدريب","how to train","how do i train","train the models","start training"],
+"بعد تحميل البيانات واختيار الهدف والمدخلات اضغط «درّب النماذج الأربعة وقارنها». تُقسَّم البيانات طبقياً لتدريب واختبار، وتُدرَّب النماذج الأربعة فعلياً على جهازك، وتظهر المقارنة في لوحة النتائج مع أفضل نموذج مميز بنجمة.",
+"After loading data and choosing target and features, click 'Train & compare all 4 models'. Data is split stratified into train/test, all 4 models really train on your device, and the comparison appears in the results dashboard with the best model starred."],
+["models",["ما النماذج","النماذج الاربعه","انواع النماذج","which models","four models","4 models","what models"],
+"النماذج الأربعة: 1) الانحدار اللوجستي Softmax بتدريب Gradient Descent. 2) شجرة قرار CART بمعيار Gini. 3) ‏KNN الجيران الأقرب. 4) ‏Gaussian Naive Bayes. كلها حقيقية ومحسوبة على بياناتك، والدقة على بيانات اختبار لم ترها النماذج.",
+"The 4 models: 1) Logistic Regression (Softmax + Gradient Descent). 2) CART Decision Tree (Gini). 3) K-Nearest Neighbors. 4) Gaussian Naive Bayes. All are real and computed on your data; accuracy is on held-out test data the models never saw."],
+["logreg",["انحدار لوجستي","اللوجستي","logistic regression","softmax"],
+"الانحدار اللوجستي هنا Softmax متعدد الفئات يُدرَّب بـGradient Descent؛ عدد «دورات الانحدار» يتحكم بخطوات التدريب — دورات أكثر قد تحسّن الملاءمة لكنها أبطأ. يعمل جيداً عندما تكون العلاقة بين المدخلات والفئة خطية تقريباً.",
+"Logistic Regression here is multi-class Softmax trained by Gradient Descent; 'Regression epochs' controls the training steps — more epochs may fit better but run slower. It works well when the feature-to-class relationship is roughly linear."],
+["tree",["شجره قرار","شجرة القرار","decision tree","cart","عمق الشجره","tree depth"],
+"شجرة القرار CART تقسم البيانات بأسئلة متتالية تختارها بمعيار Gini. «عمق الشجرة» الأكبر يلتقط علاقات أعقد لكنه قد يحفظ بيانات التدريب ويضعف على الاختبار؛ جرّب أعماقاً مختلفة وقارن الدقة الحقيقية.",
+"The CART Decision Tree splits data with successive questions chosen by Gini impurity. A larger 'Tree depth' captures more complex patterns but can memorize training data and weaken on the test set; try different depths and compare the real accuracy."],
+["knn",["knn","الجيران","قيمه k","k nearest","neighbors"],
+"‏KNN يتنبأ بفئة أغلب أقرب K أمثلة تدريب مشابهة. قيمة K الصغيرة حساسة للضوضاء والكبيرة تفرط في التعميم؛ غيّر K في إعداد التدريب وأعد التدريب لترى أثرها على دقة الاختبار.",
+"KNN predicts the majority class of the K most similar training examples. Small K is noise-sensitive, large K over-smooths; change K in the training setup and retrain to see its effect on test accuracy."],
+["nb",["naive bayes","بايز","gaussian"],
+"‏Gaussian Naive Bayes يفترض أن كل مدخل موزع طبيعياً داخل كل فئة ومستقل عن البقية، ثم يختار الفئة الأعلى احتمالاً. سريع جداً وغالباً قوي مع بيانات صغيرة، رغم بساطة افتراض الاستقلال.",
+"Gaussian Naive Bayes assumes each feature is normally distributed within each class and independent of the others, then picks the most probable class. It is very fast and often strong on small data despite the simple independence assumption."],
+["results",["لوحه النتائج","قراءه النتائج","مقارنه النماذج","results dashboard","compare models","read the results"],
+"لوحة النتائج تعرض لكل نموذج: الدقة وPrecision وRecall وF1 على بيانات الاختبار، وأفضل نموذج مميز بنجمة وخلفية خضراء. تحتها رسم دقة كل نموذج، وأهمية المدخلات، ومصفوفة الالتباس لأفضل نموذج.",
+"The results dashboard shows each model's accuracy, precision, recall and F1 on the test data, with the best model starred on a green row. Below are the per-model accuracy chart, feature importance, and the best model's confusion matrix."],
+["metrics",["precision","recall","f1","الدقه والمقاييس","معنى الدقه","accuracy meaning","what is accuracy"],
+"الدقة = نسبة التنبؤات الصحيحة من كل تنبؤات الاختبار. Precision = من كل ما توقعه النموذج لفئة، كم كان صحيحاً. Recall = من كل حالات الفئة الحقيقية، كم التقطها. F1 متوسط توافقي بينهما. كلها محسوبة على بيانات اختبار لم يرها النموذج.",
+"Accuracy = share of correct predictions on the test set. Precision = of everything predicted as a class, how much was right. Recall = of all true cases of a class, how many were caught. F1 is their harmonic mean. All are computed on held-out test data."],
+["confusion",["مصفوفه الالتباس","الالتباس","confusion matrix"],
+"مصفوفة الالتباس لأفضل نموذج: الصف هو الفئة الحقيقية والعمود هو ما توقعه النموذج. الأرقام على القطر (الأخضر) تنبؤات صحيحة، وخارج القطر أخطاء — اقرأها لتعرف أي فئتين يخلط بينهما النموذج أكثر.",
+"The confusion matrix is for the best model: rows are the actual class, columns the predicted class. Diagonal numbers (green) are correct; off-diagonal are errors — read it to see which two classes the model confuses most."],
+["importance",["اهميه المدخلات","permutation","اهم عمود","feature importance","most important feature"],
+"أهمية المدخلات بطريقة Permutation: نخلط قيم كل عمود في بيانات الاختبار ونقيس كم تهبط دقة أفضل نموذج؛ الهبوط الأكبر يعني عموداً أهم لقرارات النموذج. عمود بهبوط صفر تقريباً لا يضيف شيئاً ويمكن إلغاء تعليمه.",
+"Feature importance uses permutation: each column's test values are shuffled and we measure how much the best model's accuracy drops; a bigger drop means a more important column. A near-zero drop column adds little and can be unticked."],
+["predict",["كيف اتنبا","التنبؤ ببيانات جديده","تنبا ببيانات","احتمالات الفئات","how to predict","predict new data","make a prediction","class probabilities"],
+"بعد التدريب (أو استيراد نموذج) املأ نموذج «تنبّأ ببيانات جديدة» بقيم المدخلات واضغط «تنبّأ»: تظهر الفئة المتوقعة واحتمال كل فئة بشريط. يمكنك تغيير «النموذج المستخدم للتنبؤ والتصدير» لتجربة نموذج آخر غير الأفضل.",
+"After training (or importing a model), fill the 'Predict new data' form and click 'Predict': you get the predicted class plus every class's probability as a bar. You can switch the 'Model used for prediction & export' to try a model other than the best."],
+["export",["تصدير النموذج","اصدر النموذج","تصدير","حفظ النموذج","تنزيل النموذج","export model","save the model","download model","model json"],
+"«تصدير النموذج JSON» ينزّل ملفاً فيه النموذج المختار والمشفّر والفئات والمدخلات، لتستورده لاحقاً أو تشاركه. و«تصدير تنبؤات الاختبار CSV» ينزّل كل صف اختبار مع الحقيقي والمتوقَّع وهل أصاب النموذج.",
+"'Export model JSON' downloads the selected model with its encoder, classes and features, to import later or share. 'Export test predictions CSV' downloads every test row with actual vs predicted and whether the model was right."],
+["import",["استيراد نموذج","استورد","import model","load a model","restore model"],
+"من «استيراد نموذج» اختر ملف JSON صُدّر سابقاً من هذا المختبر؛ يُستعاد النموذج للتنبؤ فوراً بدون إعادة تدريب. ملاحظة صادقة: النموذج المستورد لا يحمل دقة اختبار، لذا لا تظهر له أرقام نتائج حتى تدرّب من جديد.",
+"Use 'Import model' to pick a JSON file previously exported from this lab; the model is restored for prediction immediately without retraining. Honest note: an imported model carries no test accuracy, so no result numbers show for it until you train again."],
+["dashboard",["لوحه التحكم","المؤشرات","ماذا تعني الارقام","dashboard","indicators","what do the numbers mean"],
+"مؤشرات لوحة التحكم الحية، كلها محسوبة لحظياً: صفوف/أعمدة البيانات الحالية، فئات الهدف وعددها، نسبة القيم المفقودة % من كل الخلايا، نماذج مدرّبة/جاهزة (حتى 4)، أفضل دقة اختبار، زمن التدريب بالملي ثانية، عدد التنبؤات التي أجريتها، وجولات التدريب المنجزة في هذا المتصفح. رسما التوازن والدقة يعرضان توزيع الفئات ودقة كل نموذج.",
+"The live dashboard indicators, all computed in real time: current data rows/columns, target classes, missing-value % of all cells, models trained/ready (up to 4), best test accuracy, training time in ms, predictions you have made, and training runs completed in this browser. The balance and accuracy charts show class distribution and each model's accuracy."],
+["params",["نسبه الاختبار","البذره","اعدادات التدريب","test ratio","seed","training settings","parameters"],
+"«نسبة الاختبار» حصة البيانات المحجوزة للقياس الصادق (الأكبر = قياس أثبت لكن تدريب أقل). «البذرة» تجعل التقسيم قابلاً للتكرار. K لعدد جيران KNN، «عمق الشجرة» لشجرة القرار، و«دورات الانحدار» لخطوات الانحدار اللوجستي. غيّر وأعد التدريب وقارن.",
+"'Test ratio' is the share held out for honest measurement (more = steadier estimate, less training data). 'Seed' makes the split reproducible. K is KNN's neighbor count, 'Tree depth' is for the tree, 'Regression epochs' for logistic regression steps. Change, retrain, and compare."],
+["missing-how",["القيم المفقوده كيف","خلايا فارغه","one-hot","one hot","النصيه","missing values handled","empty cells","text columns"],
+"القيم المفقودة تُملأ من بيانات التدريب فقط: الوسيط للأعمدة الرقمية والمنوال للنصية، حتى لا تتسرب معلومات الاختبار. الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود؛ عمود نصي بقيم أكثر من ذلك يُختصر لأشهرها.",
+"Missing values are filled from training data only: median for numeric columns, mode for text, so no test information leaks. Text columns are one-hot encoded with a cap of 20 values per column; a text column with more is reduced to its most frequent values."],
+["privacy",["الخصوصيه","هل ترسل بياناتي","اين تذهب البيانات","privacy","is my data sent","where does my data go","server"],
+"كل الحسابات تجري على جهازك داخل المتصفح؛ بياناتك لا تُرسل لأي خادم. تُحفظ نسخة CSV وعدّادات التنبؤات والجولات في localStorage متصفحك فقط. الاستثناء الوحيد: إن ربطت مفتاح AI الخاص بك، تذهب أسئلتك العامة لمزوّدك أنت.",
+"All computation runs on your device in the browser; your data is not sent to any server. The CSV copy and prediction/run counters live only in your browser's localStorage. The one exception: if you connect your own AI key, your general questions go to your provider."],
+["limits",["حدود المشروع","القيود","ماذا لا يستطيع","limits","limitations","what can it not do","regression values"],
+"بصراحة: تصنيف فقط (توقع فئة، لا قيم رقمية مستمرة)، الهدف من 2 إلى 20 فئة، الأعمدة النصية One-Hot بحد 20 قيمة، ويلزم 10 صفوف على الأقل. بيانات أكبر بكثير قد تبطئ المتصفح لأن كل شيء محلي.",
+"Honestly: classification only (predicting a class, not continuous numbers), target of 2–20 classes, text columns one-hot capped at 20 values, and at least 10 rows required. Much larger data may slow the browser since everything is local."],
+["improve",["تحسين الدقه","دقه منخفضه","ارفع الدقه","improve accuracy","low accuracy","better results"],
+"لتحسين الدقة جرّب: بيانات أكثر وأنظف، إلغاء أعمدة لا علاقة لها أو تكشف الإجابة، موازنة الفئات النادرة بأمثلة أكثر، ضبط عمق الشجرة وK ودورات الانحدار، وتغيير نسبة الاختبار والبذرة للتحقق أن النتيجة ثابتة لا صدفة تقسيم واحد.",
+"To improve accuracy try: more and cleaner data, removing irrelevant or answer-leaking columns, balancing rare classes with more examples, tuning tree depth, K and epochs, and changing test ratio/seed to confirm the result is stable, not one lucky split."],
+["connect",["ربط ذكاء","مفتاح api","api key","connect ai","own key","real ai"],
+"في أسفل لوحتي قسم «ربط ذكاء اصطناعي حقيقي»: الصق مفتاح API الخاص بك وعنوان مزوّد متوافق مع OpenAI واسم النموذج، ثم احفظ. يُحفظ المفتاح في متصفحك فقط ويُرسل لمزوّدك فقط، ولا يوجد أي مفتاح جاهز في الكود. بدونه أجيب عن المشروع وبياناتك فقط، وبصراحة أقول ذلك.",
+"At the bottom of my panel is 'Connect real AI': paste your own API key, an OpenAI-compatible base URL and a model name, then save. The key stays in your browser and goes only to your provider; no ready-made key exists in the code. Without it I answer only about this project and your data, and I say so honestly."],
+["log",["سجل الاحداث","event log","السجل"],
+"«سجل الأحداث الحقيقي» أسفل لوحة التحكم يوثّق ما حدث فعلاً في جلستك: تحميل البيانات، اكتمال التدريب وأفضل نموذج، التنبؤات، التصدير والاستيراد، مع وقت كل حدث.",
+"The 'Real event log' under the dashboard records what actually happened in your session: data loads, training completion and best model, predictions, exports and imports, each with its time."],
+["clear",["مسح البيانات","احذف البيانات","clear data","delete data","reset"],
+"زر «مسح» في قسم البيانات يفرّغ البيانات والنماذج المدرّبة ويمسح نسخة CSV المحفوظة في المتصفح. عدّادا التنبؤات وجولات التدريب يبقيان لأنهما سجل استخدامك في هذا المتصفح.",
+"The 'Clear' button in the data section empties the data and trained models and removes the saved CSV copy. The prediction and training-run counters remain, as they record your usage in this browser."],
+["lang",["تغيير اللغه","بدل اللغه","switch language","change language","arabic english"],
+"زر اللغة أعلى الصفحة يبدّل الواجهة كلها بين العربية (RTL) وEnglish (LTR)، وأنا أتبع اللغة نفسها في إجاباتي. اختيارك يُحفظ في المتصفح.",
+"The language button at the top switches the whole interface between Arabic (RTL) and English (LTR), and I follow the same language in my answers. Your choice is saved in the browser."]
+];
+function sabLiveState(){try{return dashboardState()}catch(e){return{rows:0,cols:0,classes:0,missingPct:null,counts:{},models:0,bestAcc:null,ms:null,preds:predCount,runs:runCount}}}
+function sabPct(v){return (v*100).toFixed(1)+"%"}
+function sabAnswer(q){
+  const ar=lang==="ar",nq=sabNorm(q),s=sabLiveState();
+  const noData=ar?"لا بيانات محمّلة بعد — حمّل CSV أو جرّب أحد المثالين أولاً، ثم اسألني وسأحسب من بياناتك الحقيقية.":"No data loaded yet — load a CSV or try an example first, then ask me and I will compute from your real data.";
+  const notTrained=ar?"لم يُدرَّب أي نموذج بعد في هذه الجلسة — اضغط «درّب النماذج الأربعة وقارنها» أولاً.":"No model has been trained yet in this session — click 'Train & compare all 4 models' first.";
+  if(/(من انت|اسمك|من صنعك|من طورك|من برمجك|who are you|your name|who made you|who developed you|who built you)/.test(nq))
+    return ar?"أنا صابونة AI، مساعد هذا المشروع، طوّرني المبرمج مرتضى. أجيب عن مختبر التعلّم الآلي هذا وعن بياناتك الحالية بحسابات حقيقية، وإن ربطت مفتاح API الخاص بك أستطيع تمرير الأسئلة العامة لمزوّدك.":"I am Sabouna AI, this project's assistant, developed by Programmer Mortada. I answer about this ML lab and your current data with real computations, and if you connect your own API key I can pass general questions to your provider.";
+  if(/^(مرحبا|اهلا|هلا|سلام|hello|hi|hey)\b/.test(nq))
+    return t("sabHello");
+  const isHow=/(كيف|ازاي|how (do|to|can|is))/.test(nq)&&!/(كم|how many|how much)/.test(nq);
+  const isMeaning=/(معنى|يعني|ماذا تعني|مؤشر|لوحه التحكم|meaning|what does.*mean|indicator|dashboard)/.test(nq);
+  if(!isHow&&!isMeaning){
+    if(/(ملخص|حاله بياناتي|وضع بياناتي|بياناتي الحاليه|summary|status of my|my current data|overview of my)/.test(nq)){
+      if(!s.rows)return noData+(ar?` حتى الآن: ${s.runs} جولة تدريب و${s.preds} تنبؤ في هذا المتصفح.`:` So far: ${s.runs} training runs and ${s.preds} predictions in this browser.`);
+      const cls=Object.entries(s.counts).map(([k,v])=>`${k}: ${v}`).join(ar?"، ":", ");
+      let out=ar?`بياناتك الحالية: ${s.rows} صف × ${s.cols} عمود، الهدف «${$("target").value}» فيه ${s.classes} فئة (${cls})، والقيم المفقودة ${s.missingPct.toFixed(1)}%.`
+                :`Your current data: ${s.rows} rows × ${s.cols} columns, target "${$("target").value}" has ${s.classes} classes (${cls}), missing values ${s.missingPct.toFixed(1)}%.`;
+      out+=s.bestAcc!==null?(ar?` أفضل نموذج: ${MODEL_NAMES[trained.best][lang]} بدقة اختبار ${sabPct(s.bestAcc)} (تدريب ${s.ms}ms).`:` Best model: ${MODEL_NAMES[trained.best][lang]} with test accuracy ${sabPct(s.bestAcc)} (trained in ${s.ms}ms).`)
+            :(trained?(ar?" عندك نموذج مستورد جاهز للتنبؤ، بلا دقة اختبار.":" You have an imported model ready to predict, with no test accuracy."):(ar?" لم تُدرّب بعد.":" Not trained yet."));
+      out+=ar?` المجموع في هذا المتصفح: ${s.runs} جولة تدريب، ${s.preds} تنبؤ.`:` Totals in this browser: ${s.runs} training run(s), ${s.preds} prediction(s).`;
+      return out;
+    }
+    if(/(كم.*(صف|سطر)|عدد الصفوف|how many rows|number of rows|row count)/.test(nq))
+      return s.rows?(ar?`عندك ${s.rows} صف بيانات محمّل حالياً.`:`You currently have ${s.rows} data rows loaded.`):noData;
+    if(/(كم.*(عمود|اعمده)|عدد الاعمده|how many columns|number of columns|column count)/.test(nq))
+      return s.cols?(ar?`بياناتك فيها ${s.cols} عمود: ${data.headers.join(ar?"، ":", ")}.`:`Your data has ${s.cols} columns: ${data.headers.join(", ")}.`):noData;
+    if(/(كم.*(فئه|فئات|صنف)|عدد الفئات|how many classes|number of classes|class count)/.test(nq)){
+      if(!s.rows)return noData;
+      const cls=Object.entries(s.counts).map(([k,v])=>`${k}: ${v}`).join(ar?"، ":", ");
+      return ar?`الهدف «${$("target").value}» فيه ${s.classes} فئة — ${cls}.`:`Target "${$("target").value}" has ${s.classes} classes — ${cls}.`;
+    }
+    if(/(توازن|توزيع الفئات|class balance|class distribution)/.test(nq)){
+      if(!s.rows)return noData;
+      const cls=Object.entries(s.counts).map(([k,v])=>`${k}: ${v} (${(100*v/s.rows).toFixed(1)}%)`).join(ar?"، ":", ");
+      return ar?`توازن فئات الهدف «${$("target").value}»: ${cls}.`:`Class balance of target "${$("target").value}": ${cls}.`;
+    }
+    if(/(نسبه.*مفقود|كم.*مفقود|missing.*(percent|%|rate)|how much.*missing)/.test(nq))
+      return s.rows?(ar?`القيم المفقودة ${s.missingPct.toFixed(1)}% من كل خلايا بياناتك (${s.rows}×${s.cols}). تُملأ عند التدريب بوسيط/منوال بيانات التدريب.`:`Missing values are ${s.missingPct.toFixed(1)}% of all cells in your data (${s.rows}×${s.cols}). They are filled at training with the training median/mode.`):noData;
+    if(/(افضل نموذج|افضل دقه|اعلى دقه|best model|best accuracy|highest accuracy|which model.*best)/.test(nq)){
+      if(s.bestAcc!==null)return ar?`أفضل نموذج على بيانات الاختبار: ${MODEL_NAMES[trained.best][lang]} بدقة ${sabPct(s.bestAcc)} (F1 ${trained.results[trained.best].metrics.f1.toFixed(3)})، دُرّب على ${trained.trainCount} صف واختُبر على ${trained.test.length} صف في ${s.ms}ms.`
+        :`Best model on the test data: ${MODEL_NAMES[trained.best][lang]} with accuracy ${sabPct(s.bestAcc)} (F1 ${trained.results[trained.best].metrics.f1.toFixed(3)}), trained on ${trained.trainCount} rows and tested on ${trained.test.length} rows in ${s.ms}ms.`;
+      if(trained)return ar?`عندك نموذج مستورد (${MODEL_NAMES[trained.best][lang]}) جاهز للتنبؤ، لكنه بلا دقة اختبار — درّب النماذج الأربعة لمعرفة الأفضل على بياناتك.`:`You have an imported model (${MODEL_NAMES[trained.best][lang]}) ready to predict, but it has no test accuracy — train the 4 models to find the best on your data.`;
+      return notTrained;
+    }
+    if(/(دقه كل نموذج|دقات النماذج|نتائج النماذج|accuracies|each model.*accuracy|all models.*accuracy)/.test(nq)){
+      if(s.bestAcc===null)return trained?(ar?"النموذج المستورد بلا دقات اختبار. درّب النماذج الأربعة لعرض دقة كل نموذج.":"The imported model has no test accuracies. Train the 4 models to see each accuracy."):notTrained;
+      return Object.keys(trained.results).map(k=>`${MODEL_NAMES[k][lang]}: ${sabPct(trained.results[k].metrics.accuracy)}`).join(ar?"، ":", ")+(ar?` — الأفضل ${MODEL_NAMES[trained.best][lang]}.`:` — best is ${MODEL_NAMES[trained.best][lang]}.`);
+    }
+    if(/(زمن التدريب|كم استغرق التدريب|training time|how long.*train)/.test(nq))
+      return s.ms!==null?(ar?`آخر تدريب للنماذج الأربعة استغرق ${s.ms}ms على جهازك.`:`The last training of all 4 models took ${s.ms}ms on your device.`):notTrained;
+    if(/(كم.*(جوله|مره.*تدريب)|عدد جولات|جولات التدريب|training runs|how many times.*trained)/.test(nq))
+      return ar?`أنجزت ${s.runs} جولة تدريب في هذا المتصفح حتى الآن.`:`You have completed ${s.runs} training run(s) in this browser so far.`;
+    if(/(كم.*تنبؤ|عدد التنبؤات|تنبؤات اجريت|how many predictions|predictions.*(made|count))/ .test(nq))
+      return ar?`أجريت ${s.preds} تنبؤاً في هذا المتصفح حتى الآن.`:`You have made ${s.preds} prediction(s) in this browser so far.`;
+    if(/(الهدف الحالي|الهدف المختار|current target|selected target)/.test(nq))
+      return s.rows?(ar?`عمود الهدف المختار حالياً: «${$("target").value}» (${s.classes} فئة).`:`Currently selected target column: "${$("target").value}" (${s.classes} classes).`):noData;
+    if(/(المدخلات المختاره|الاعمده المختاره|selected features|chosen features)/.test(nq)){
+      if(!s.rows)return noData;
+      let feats=[];try{feats=[...document.querySelectorAll(".featChk:checked")].map(c=>c.value)}catch(e){}
+      if(!feats.length&&trained)feats=trained.features;
+      return ar?`المدخلات المختارة حالياً (${feats.length}): ${feats.join("، ")}.`:`Currently selected features (${feats.length}): ${feats.join(", ")}.`;
+    }
+  }
+  let best=null,bestScore=0;
+  for(const item of SAB_KB){
+    let score=0;
+    for(const kw of item[1]){const nk=sabNorm(kw);if(nk&&nq.includes(nk))score+=nk.split(" ").length+(nk.length>6?1:0)}
+    if(score>bestScore){bestScore=score;best=item}
+  }
+  if(best&&bestScore>=2)return ar?best[2]:best[3];
+  return null;
+}
+function sabFallback(){
+  const hasKey=!!localStorage.getItem("mllab-sab-key");
+  if(lang==="ar")return hasKey?"لم أجد إجابة مؤكدة في قاعدة معرفة المشروع، ومزوّد الذكاء لم يرد أيضاً. جرّب سؤالاً عن ميزة أو بياناتك، مثل: كم صف عندي؟ ما أفضل نموذج؟ كيف أصدّر النموذج؟"
+    :"بصراحة: هذا خارج ما أعرفه. أنا خبير هذا المشروع فقط بدون مفتاح AI — أجيب عن ميزاته وبياناتك الحالية. جرّب: كم صف عندي؟ ما أفضل نموذج؟ كيف أدرّب؟ أو اربط مفتاح API الخاص بك بالأسفل لأسئلة عامة.";
+  return hasKey?"I found no confident answer in the project knowledge base, and the AI provider did not answer either. Try a question about a feature or your data, e.g. how many rows do I have? What is the best model? How do I export?"
+    :"Honestly, that is outside what I know. Without an AI key I am only this project's expert — I answer about its features and your current data. Try: how many rows do I have? What is the best model? How do I train? Or connect your own API key below for general questions.";
+}
+/* eye tracking: pure offset math (clamped) + smooth lerp follow */
+function sabPupilOffset(px,py,cx,cy,max){
+  const dx=px-cx,dy=py-cy,len=Math.hypot(dx,dy);
+  if(!len)return{x:0,y:0};
+  const mag=max*Math.min(1,len/220);
+  return{x:dx/len*mag,y:dy/len*mag};
+}
+let sabEyeCur={x:0,y:0},sabEyeTgt={x:0,y:0},sabEyeRaf=0;
+function sabEyeApply(){
+  document.querySelectorAll(".sab-pupil").forEach(p=>p.style.transform=`translate(${sabEyeCur.x.toFixed(2)}px,${sabEyeCur.y.toFixed(2)}px)`);
+}
+function sabEyeStep(){
+  sabEyeCur.x+=(sabEyeTgt.x-sabEyeCur.x)*0.18;
+  sabEyeCur.y+=(sabEyeTgt.y-sabEyeCur.y)*0.18;
+  sabEyeApply();
+  if(Math.abs(sabEyeTgt.x-sabEyeCur.x)>0.05||Math.abs(sabEyeTgt.y-sabEyeCur.y)>0.05)sabEyeRaf=requestAnimationFrame(sabEyeStep);
+  else sabEyeRaf=0;
+}
+function sabEyeMove(px,py){
+  const btn=$("sabBtn");if(!btn)return;
+  const r=btn.getBoundingClientRect();
+  sabEyeTgt=sabPupilOffset(px,py,r.left+r.width/2,r.top+r.height/2,4.5);
+  if(reducedMotion()){sabEyeCur={...sabEyeTgt};sabEyeApply();return}
+  if(!sabEyeRaf)sabEyeRaf=requestAnimationFrame(sabEyeStep);
+}
+const SAB_CHIPS={
+  ar:["ملخص بياناتي الحالية","كم صف عندي؟","ما أفضل نموذج؟","كيف أحمّل بياناتي؟","اشرح مصفوفة الالتباس","ماذا تعني مؤشرات لوحة التحكم؟","كيف أصدّر النموذج؟"],
+  en:["Summary of my current data","How many rows do I have?","What is the best model?","How do I load my data?","Explain the confusion matrix","What do the dashboard indicators mean?","How do I export the model?"]};
+function sabAddMsg(txt,who){
+  const box=$("sabMsgs"),d=document.createElement("div");
+  d.className="sab-msg "+who;d.textContent=txt;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;
+}
+function sabModeUpdate(){
+  const hasKey=!!localStorage.getItem("mllab-sab-key"),m=$("sabMode");
+  m.textContent=t(hasKey?"sabModeAI":"sabModeLocal");m.className="sab-mode"+(hasKey?" on":"");
+  $("sabKeyState").textContent=hasKey?t("sabKeySaved"):t("sabKeyNone");
+}
+function sabApplyLang(){
+  $("sabBtn").setAttribute("aria-label",t("sabOpen"));
+  $("sabClose").setAttribute("aria-label",t("sabClose"));
+  $("sabInput").setAttribute("placeholder",t("sabPlaceholder"));
+  $("sabChips").innerHTML="";
+  SAB_CHIPS[lang].forEach(q=>{
+    const b=document.createElement("button");b.type="button";b.className="sab-chip";b.textContent=q;
+    b.onclick=()=>sabAsk(q);$("sabChips").appendChild(b);
+  });
+  sabModeUpdate();
+}
+async function sabAskAI(q){
+  const key=localStorage.getItem("mllab-sab-key");
+  const base=(localStorage.getItem("mllab-sab-base")||"https://api.openai.com/v1").replace(/\/+$/,"");
+  const model=localStorage.getItem("mllab-sab-model")||"gpt-4o-mini";
+  const s=sabLiveState();
+  const ctx=`You are Sabouna AI, assistant inside a no-code ML lab web app by Programmer Mortada (train Logistic Regression, Decision Tree, KNN, Gaussian Naive Bayes on CSV in the browser; results dashboard, confusion matrix, permutation importance, predict, export/import model). Current live state: rows=${s.rows}, cols=${s.cols}, classes=${s.classes}, missingPct=${s.missingPct===null?"n/a":s.missingPct.toFixed(1)}, bestAccuracy=${s.bestAcc===null?"not trained":sabPct(s.bestAcc)}, runs=${s.runs}, predictions=${s.preds}. Answer concisely in ${lang==="ar"?"Arabic":"English"}.`;
+  const res=await fetch(base+"/chat/completions",{method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
+    body:JSON.stringify({model,messages:[{role:"system",content:ctx},{role:"user",content:q}]})});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const j=await res.json();
+  const txt=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+  if(!txt)throw new Error(lang==="ar"?"رد فارغ من المزوّد":"empty reply from provider");
+  return txt;
+}
+async function sabAsk(q){
+  q=String(q||"").trim();if(!q)return;
+  sabAddMsg(q,"user");$("sabInput").value="";
+  const local=sabAnswer(q);
+  if(local){sabAddMsg(local,"bot");return}
+  if(localStorage.getItem("mllab-sab-key")){
+    const wait=sabAddMsg(t("sabThinking"),"bot");
+    try{wait.textContent=await sabAskAI(q)}
+    catch(e){wait.textContent=t("sabAiError")+": "+String(e&&e.message||e)+"\n"+sabFallback()}
+    $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return;
+  }
+  sabAddMsg(sabFallback(),"bot");
+}
+function sabInit(){
+  const panel=$("sabPanel"),btn=$("sabBtn");
+  const savedBase=localStorage.getItem("mllab-sab-base"),savedModel=localStorage.getItem("mllab-sab-model");
+  if(savedBase)$("sabBase").value=savedBase;
+  if(savedModel)$("sabModel").value=savedModel;
+  btn.onclick=()=>{
+    const open=panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    if(open)$("sabInput").focus();
+  };
+  $("sabClose").onclick=()=>{panel.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.focus()};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))$("sabClose").onclick()});
+  $("sabSend").onclick=()=>sabAsk($("sabInput").value);
+  $("sabInput").addEventListener("keydown",e=>{if(e.key==="Enter")sabAsk($("sabInput").value)});
+  $("sabSaveKey").onclick=()=>{
+    const key=$("sabKey").value.trim();
+    localStorage.setItem("mllab-sab-base",$("sabBase").value.trim()||"https://api.openai.com/v1");
+    localStorage.setItem("mllab-sab-model",$("sabModel").value.trim());
+    if(key)localStorage.setItem("mllab-sab-key",key);
+    $("sabKey").value="";sabModeUpdate();
+  };
+  $("sabClearKey").onclick=()=>{localStorage.removeItem("mllab-sab-key");$("sabKey").value="";sabModeUpdate();$("sabKeyState").textContent=t("sabKeyCleared")};
+  window.addEventListener("mousemove",e=>sabEyeMove(e.clientX,e.clientY),{passive:true});
+  window.addEventListener("touchmove",e=>{const t0=e.touches&&e.touches[0];if(t0)sabEyeMove(t0.clientX,t0.clientY)},{passive:true});
+  sabAddMsg(t("sabHello"),"bot");
+}
+sabInit();
+if(typeof globalThis!=="undefined")globalThis.SabounaAssistant={answer:sabAnswer,pupilOffset:sabPupilOffset,fallback:sabFallback};
+
 applyLang();
 const saved=localStorage.getItem("mllab-csv");
 if(saved){$("csv").value=saved;loadData(saved,"saved")}
