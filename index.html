@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر التعلّم الآلي بدون كود | No-Code ML Lab — المبرمج مرتضى</title>
+<meta name="description" content="Train real machine-learning models in your browser from your own CSV. By Programmer Mortada / المبرمج مرتضى">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--card2:#1a2342;--txt:#eef1ff;--mut:#9aa6c7;--acc:#6c8cff;--acc2:#22c7a9;--warn:#ffb84d;--bad:#ff6b7a;--line:#26305a;--r:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#23306b,transparent),var(--bg);color:var(--txt)}
+.wrap{max-width:1180px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 4px}
+h1{font-size:clamp(22px,4vw,34px);margin:0}.sub{color:var(--mut);margin-top:4px;max-width:720px;line-height:1.6}
+.credit{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06121f;font-weight:800;padding:8px 14px;border-radius:999px}
+button,select,input,textarea{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+button{cursor:pointer;font-weight:700}button:hover{border-color:var(--acc)}button.primary{background:linear-gradient(135deg,var(--acc),#4a6cf7);border:none;color:#fff}
+button.good{background:linear-gradient(135deg,var(--acc2),#14957d);border:none;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.kpi,.card{background:rgba(20,27,51,.92);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.kpi b{font-size:26px;display:block}.kpi span{color:var(--mut);font-size:13px}
+.card{margin:14px 0}.card h2{margin:0 0 6px;font-size:19px}.hint{color:var(--mut);line-height:1.65;font-size:14px}
+textarea{width:100%;min-height:130px;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.row label{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;overflow:hidden}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:start;white-space:nowrap}
+.scroll{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:12px}
+canvas{width:100%;height:220px;background:#0e1530;border:1px solid var(--line);border-radius:12px}
+.feat{display:flex;flex-wrap:wrap;gap:8px}.feat label{background:var(--card2);border:1px solid var(--line);padding:7px 10px;border-radius:999px;font-size:13px;cursor:pointer}
+#log{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto;font-size:13px}#log li{padding:7px 0;border-bottom:1px solid var(--line);color:var(--mut)}#log b{color:var(--txt)}
+.msg{padding:12px;border-radius:12px;margin:10px 0;display:none;line-height:1.6}.msg.err{display:block;background:#3a1622;border:1px solid var(--bad)}.msg.ok{display:block;background:#0f2f2a;border:1px solid var(--acc2)}
+.pred{font-size:20px;font-weight:800}.bar{height:10px;background:#0e1530;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.prow{display:grid;grid-template-columns:110px 1fr 60px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+footer{color:var(--mut);text-align:center;padding:24px;line-height:1.7}
+input[type=range]{padding:0}input[type=file]{max-width:100%}
+@media(max-width:640px){.wrap{padding:10px}button,select,input{padding:10px}.prow{grid-template-columns:80px 1fr 52px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1 data-i18n="title">🧠 مختبر التعلّم الآلي بدون كود</h1>
+    <div class="sub" data-i18n="subtitle">ارفع بياناتك الحقيقية (CSV)، درّب 4 نماذج ذكاء اصطناعي حقيقية داخل متصفحك، قارن دقتها، تنبّأ ببيانات جديدة وصدّر النموذج. لا تُرسل بياناتك لأي خادم.</div>
+  </div>
+  <div class="row" style="margin:0">
+    <span class="credit" data-i18n="credit">المبرمج مرتضى · Programmer Mortada</span>
+    <button id="langBtn">English</button>
+  </div>
+</header>
+
+<section class="kpis" aria-label="dashboard">
+  <div class="kpi"><b id="kRows">0</b><span data-i18n="kRows">صفوف البيانات</span></div>
+  <div class="kpi"><b id="kCols">0</b><span data-i18n="kCols">الأعمدة</span></div>
+  <div class="kpi"><b id="kClasses">—</b><span data-i18n="kClasses">فئات الهدف</span></div>
+  <div class="kpi"><b id="kMissing">—</b><span data-i18n="kMissing">قيم مفقودة %</span></div>
+  <div class="kpi"><b id="kBest">—</b><span data-i18n="kBest">أفضل دقة اختبار</span></div>
+  <div class="kpi"><b id="kTime">—</b><span data-i18n="kTime">زمن التدريب (ms)</span></div>
+  <div class="kpi"><b id="kPreds">0</b><span data-i18n="kPreds">تنبؤات أُجريت</span></div>
+</section>
+
+<div id="msg" class="msg" role="alert"></div>
+
+<section class="card">
+  <h2 data-i18n="s1">1) بياناتك</h2>
+  <p class="hint" data-i18n="s1h">الصق CSV أو ارفع ملفاً. الصف الأول أسماء الأعمدة، وعمود واحد هو الهدف (الفئة). أو جرّب بيانات مثال مُعلَّمة بوضوح للتجربة فقط، ثم استبدلها ببياناتك.</p>
+  <textarea id="csv" placeholder="hours,attendance,sleep,result&#10;5,90,7,pass&#10;1,40,5,fail"></textarea>
+  <div class="row">
+    <button class="primary" id="loadBtn" data-i18n="load">تحميل البيانات</button>
+    <input type="file" id="file" accept=".csv,.txt,text/csv">
+    <button id="sample1" data-i18n="sample1">مثال: نجاح الطلاب</button>
+    <button id="sample2" data-i18n="sample2">مثال: شراء العميل</button>
+    <button id="clearBtn" data-i18n="clear">مسح</button>
+  </div>
+  <div class="grid">
+    <div><h3 data-i18n="preview">معاينة البيانات</h3><div class="scroll" id="preview"><p class="hint" data-i18n="empty">لا بيانات بعد.</p></div></div>
+    <div><h3 data-i18n="balance">توازن فئات الهدف</h3><canvas id="balanceChart" width="520" height="220"></canvas>
+    <div id="colStats" class="hint"></div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 data-i18n="s2">2) إعداد التدريب</h2>
+  <div class="row">
+    <label data-i18n="target">عمود الهدف</label><select id="target"></select>
+    <label><span data-i18n="testRatio">نسبة الاختبار</span> <b id="testRatioVal">25%</b></label>
+    <input type="range" id="testRatio" min="10" max="50" value="25">
+    <label data-i18n="seed">البذرة</label><input type="number" id="seed" value="42" style="width:90px">
+    <label>K (KNN)</label><input type="number" id="kval" value="5" min="1" max="51" step="2" style="width:80px">
+    <label data-i18n="depth">عمق الشجرة</label><input type="number" id="depth" value="6" min="1" max="16" style="width:80px">
+    <label data-i18n="epochs">دورات الانحدار</label><input type="number" id="epochs" value="300" min="10" max="3000" step="10" style="width:100px">
+  </div>
+  <p class="hint" data-i18n="features">الأعمدة المستخدمة كمدخلات (features):</p>
+  <div class="feat" id="features"></div>
+  <div class="row"><button class="good" id="trainBtn" data-i18n="train">🚀 درّب النماذج الأربعة وقارنها</button></div>
+  <p class="hint" data-i18n="honest">بصراحة: تصنيف فقط (فئات)، يعمل محلياً بالكامل، الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود، والقيم المفقودة تُملأ بوسيط/منوال بيانات التدريب. الدقة محسوبة على بيانات اختبار لم يرها النموذج أثناء التدريب.</p>
+</section>
+
+<section class="card">
+  <h2 data-i18n="s3">3) لوحة النتائج — مقارنة النماذج</h2>
+  <div class="scroll" id="results"><p class="hint" data-i18n="noResults">درّب أولاً لتظهر النتائج الحقيقية هنا.</p></div>
+  <div class="grid" style="margin-top:14px">
+    <div><h3 data-i18n="accChart">دقة كل نموذج</h3><canvas id="accChart" width="520" height="220"></canvas></div>
+    <div><h3 data-i18n="importance">أهمية المدخلات (Permutation — أفضل نموذج)</h3><canvas id="impChart" width="520" height="220"></canvas></div>
+  </div>
+  <h3 data-i18n="confusion">مصفوفة الالتباس (أفضل نموذج) — الصف: الحقيقي، العمود: المتوقَّع</h3>
+  <div class="scroll" id="confusion"><p class="hint">—</p></div>
+  <div class="row">
+    <label data-i18n="useModel">النموذج المستخدم للتنبؤ والتصدير</label><select id="useModel"></select>
+    <button id="exportModel" data-i18n="exportModel">⬇ تصدير النموذج JSON</button>
+    <button id="exportPreds" data-i18n="exportPreds">⬇ تصدير تنبؤات الاختبار CSV</button>
+    <label class="hint" data-i18n="importModel">استيراد نموذج:</label><input type="file" id="importFile" accept=".json,application/json">
+  </div>
+</section>
+
+<section class="card">
+  <h2 data-i18n="s4">4) تنبّأ ببيانات جديدة</h2>
+  <div id="predictForm"><p class="hint" data-i18n="trainFirst">درّب نموذجاً أو استورد نموذجاً مصدَّراً أولاً.</p></div>
+  <div class="row"><button class="primary" id="predictBtn" data-i18n="predict">تنبّأ</button></div>
+  <div id="predictOut"></div>
+</section>
+
+<section class="card">
+  <h2 data-i18n="logT">سجل الأحداث الحقيقي</h2>
+  <ul id="log"></ul>
+</section>
+
+<footer><span data-i18n="credit">المبرمج مرتضى · Programmer Mortada</span><br><span data-i18n="foot">كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.</span></footer>
+</div>
+
+<script>
+/*CORE_START*/
+"use strict";
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function parseCSV(text){
+  text=String(text||"").replace(/^\uFEFF/,"").trim(); if(!text) return{headers:[],rows:[]};
+  const first=text.split(/\r?\n/)[0];
+  const counts={",":(first.match(/,/g)||[]).length,";":(first.match(/;/g)||[]).length,"\t":(first.match(/\t/g)||[]).length};
+  const delim=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  const out=[];let row=[],cell="",q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++} else q=false } else cell+=c }
+    else if(c==='"') q=true;
+    else if(c===delim){row.push(cell.trim());cell=""}
+    else if(c==="\n"||c==="\r"){ if(c==="\r"&&text[i+1]==="\n")i++; row.push(cell.trim());cell=""; if(row.some(v=>v!==""))out.push(row); row=[] }
+    else cell+=c;
+  }
+  row.push(cell.trim()); if(row.some(v=>v!==""))out.push(row);
+  if(!out.length)return{headers:[],rows:[]};
+  const headers=out[0].map((h,i)=>h||("col"+(i+1)));
+  const rows=out.slice(1).map(r=>{const o={};headers.forEach((h,i)=>o[h]=r[i]!==undefined?r[i]:"");return o});
+  return{headers,rows,delim};
+}
+function isNum(v){return v!==""&&v!==null&&v!==undefined&&isFinite(Number(v))}
+function median(a){if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function mode(a){const c={};let best="",bn=-1;for(const v of a){c[v]=(c[v]||0)+1;if(c[v]>bn){bn=c[v];best=v}}return best}
+function buildEncoder(trainRows,featureCols){
+  const cols=featureCols.map(name=>{
+    const vals=trainRows.map(r=>r[name]).filter(v=>v!==""&&v!==undefined);
+    const numRatio=vals.length?vals.filter(isNum).length/vals.length:0;
+    if(numRatio>=0.8){const nums=vals.filter(isNum).map(Number);const med=median(nums);
+      const mean=nums.reduce((a,b)=>a+b,0)/(nums.length||1);
+      const sd=Math.sqrt(nums.reduce((a,b)=>a+(b-mean)**2,0)/(nums.length||1))||1;
+      return{name,type:"numeric",median:med,mean,sd:sd||1};}
+    const freq={};vals.forEach(v=>freq[v]=(freq[v]||0)+1);
+    const cats=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,20);
+    return{name,type:"categorical",cats,mode:mode(vals)};
+  });
+  const names=[];cols.forEach(c=>{if(c.type==="numeric")names.push(c.name);else c.cats.forEach(v=>names.push(c.name+"="+v))});
+  return{cols,names};
+}
+function encodeRow(enc,row){
+  const x=[];
+  for(const c of enc.cols){const v=row[c.name];
+    if(c.type==="numeric"){const n=isNum(v)?Number(v):c.median;x.push((n-c.mean)/c.sd)}
+    else{const val=(v===""||v===undefined)?c.mode:v;c.cats.forEach(cat=>x.push(val===cat?1:0))}}
+  return x;
+}
+function stratifiedSplit(rows,target,ratio,seed){
+  const rnd=mulberry32(seed),by={};
+  rows.forEach((r,i)=>{(by[r[target]]=by[r[target]]||[]).push(i)});
+  const train=[],test=[];
+  for(const k of Object.keys(by)){const idx=[...by[k]];
+    for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+    let nTest=Math.round(idx.length*ratio); if(idx.length>1)nTest=Math.min(idx.length-1,Math.max(1,nTest)); else nTest=0;
+    idx.forEach((v,i)=>(i<nTest?test:train).push(rows[v]));}
+  return{train,test};
+}
+function trainLogReg(X,y,nClass,epochs){
+  const d=X[0].length,W=Array.from({length:nClass},()=>new Array(d).fill(0)),b=new Array(nClass).fill(0);
+  const lr=0.3,l2=0.001;
+  for(let e=0;e<epochs;e++){const gW=Array.from({length:nClass},()=>new Array(d).fill(0)),gb=new Array(nClass).fill(0);
+    for(let i=0;i<X.length;i++){const p=softmax(W,b,X[i]);
+      for(let c=0;c<nClass;c++){const err=p[c]-(y[i]===c?1:0);gb[c]+=err;for(let j=0;j<d;j++)gW[c][j]+=err*X[i][j]}}
+    for(let c=0;c<nClass;c++){b[c]-=lr*gb[c]/X.length;for(let j=0;j<d;j++)W[c][j]-=lr*(gW[c][j]/X.length+l2*W[c][j])}}
+  return{type:"logreg",W,b};
+}
+function softmax(W,b,x){const s=W.map((w,c)=>b[c]+w.reduce((a,wj,j)=>a+wj*x[j],0));const m=Math.max(...s);const e=s.map(v=>Math.exp(v-m));const t=e.reduce((a,v)=>a+v,0);return e.map(v=>v/t)}
+function gini(counts,total){let g=1;for(const c of counts){const p=c/total;g-=p*p}return g}
+function trainTree(X,y,nClass,maxDepth,minLeaf){
+  minLeaf=minLeaf||2;
+  function build(idx,depth){
+    const counts=new Array(nClass).fill(0);idx.forEach(i=>counts[y[i]]++);
+    const dist=counts.map(c=>c/idx.length);
+    if(depth>=maxDepth||idx.length<minLeaf*2||counts.filter(c=>c>0).length===1)return{leaf:true,dist};
+    let best=null;const base=gini(counts,idx.length);
+    for(let j=0;j<X[0].length;j++){
+      const vals=[...new Set(idx.map(i=>X[i][j]))].sort((a,b)=>a-b);if(vals.length<2)continue;
+      const cand=[];const step=Math.max(1,Math.floor((vals.length-1)/20));
+      for(let s=0;s<vals.length-1;s+=step)cand.push((vals[s]+vals[s+1])/2);
+      for(const th of cand){const lc=new Array(nClass).fill(0),rc=new Array(nClass).fill(0);let ln=0;
+        for(const i of idx){if(X[i][j]<=th){lc[y[i]]++;ln++}else rc[y[i]]++}
+        const rn=idx.length-ln;if(ln<minLeaf||rn<minLeaf)continue;
+        const gain=base-(ln/idx.length)*gini(lc,ln)-(rn/idx.length)*gini(rc,rn);
+        if(!best||gain>best.gain)best={gain,j,th};}
+    }
+    if(!best||best.gain<=1e-9)return{leaf:true,dist};
+    const L=idx.filter(i=>X[i][best.j]<=best.th),R=idx.filter(i=>X[i][best.j]>best.th);
+    return{leaf:false,dist,feature:best.j,threshold:best.th,left:build(L,depth+1),right:build(R,depth+1)};
+  }
+  return{type:"tree",root:build(X.map((_,i)=>i),0)};
+}
+function treeProba(node,x){while(!node.leaf)node=x[node.feature]<=node.threshold?node.left:node.right;return node.dist}
+function trainKNN(X,y,k){return{type:"knn",X,y,k:Math.max(1,Math.min(k,X.length))}}
+function knnProba(m,x,nClass){
+  const dists=m.X.map((xi,i)=>{let s=0;for(let j=0;j<x.length;j++)s+=(xi[j]-x[j])**2;return[s,m.y[i]]});
+  dists.sort((a,b)=>a[0]-b[0]);const counts=new Array(nClass).fill(0);
+  dists.slice(0,m.k).forEach(d=>counts[d[1]]++);return counts.map(c=>c/m.k);
+}
+function trainNB(X,y,nClass){
+  const d=X[0].length,params=[];
+  for(let c=0;c<nClass;c++){const rows=X.filter((_,i)=>y[i]===c);const mean=[],vr=[];
+    for(let j=0;j<d;j++){const col=rows.map(r=>r[j]);const mu=col.reduce((a,b)=>a+b,0)/(col.length||1);
+      mean.push(mu);vr.push(col.reduce((a,b)=>a+(b-mu)**2,0)/(col.length||1)+1e-6)}
+    params.push({prior:(rows.length||0)/X.length,mean,var:vr});}
+  return{type:"nb",params};
+}
+function nbProba(m,x){
+  const logs=m.params.map(p=>{let s=Math.log(p.prior||1e-12);
+    for(let j=0;j<x.length;j++)s+=-0.5*Math.log(2*Math.PI*p.var[j])-((x[j]-p.mean[j])**2)/(2*p.var[j]);return s});
+  const mx=Math.max(...logs),e=logs.map(v=>Math.exp(v-mx)),t=e.reduce((a,v)=>a+v,0);return e.map(v=>v/t);
+}
+function predictProba(model,x,nClass){
+  if(model.type==="logreg")return softmax(model.W,model.b,x);
+  if(model.type==="tree")return treeProba(model.root,x);
+  if(model.type==="knn")return knnProba(model,x,nClass);
+  return nbProba(model,x);
+}
+function metrics(yTrue,yPred,nClass){
+  const conf=Array.from({length:nClass},()=>new Array(nClass).fill(0));
+  let correct=0;yTrue.forEach((t,i)=>{conf[t][yPred[i]]++;if(t===yPred[i])correct++});
+  const per=[];let P=0,R=0,F=0;
+  for(let c=0;c<nClass;c++){const tp=conf[c][c];
+    const fp=conf.reduce((a,row,i)=>a+(i!==c?row[c]:0),0);
+    const fn=conf[c].reduce((a,v,j)=>a+(j!==c?v:0),0);
+    const p=tp+fp?tp/(tp+fp):0,r=tp+fn?tp/(tp+fn):0,f=p+r?2*p*r/(p+r):0;
+    per.push({precision:p,recall:r,f1:f,support:tp+fn});P+=p;R+=r;F+=f;}
+  return{accuracy:yTrue.length?correct/yTrue.length:0,precision:P/nClass,recall:R/nClass,f1:F/nClass,confusion:conf,perClass:per};
+}
+function sampleStudents(){
+  const rnd=mulberry32(7);let s="study_hours,attendance_pct,sleep_hours,assignments_done,result\n";
+  for(let i=0;i<160;i++){const h=+(rnd()*8).toFixed(1),a=Math.round(35+rnd()*65),sl=+(4+rnd()*5).toFixed(1),asg=Math.round(rnd()*10);
+    const score=h*9+a*0.45+sl*3+asg*2.2+(rnd()-0.5)*22;s+=`${h},${a},${sl},${asg},${score>95?"pass":"fail"}\n`}
+  return s;
+}
+function sampleCustomers(){
+  const rnd=mulberry32(11);const cities=["Baghdad","Basra","Erbil","Mosul"];let s="age,monthly_income,visits_per_month,city,will_buy\n";
+  for(let i=0;i<180;i++){const age=Math.round(18+rnd()*50),inc=Math.round(300+rnd()*2700),vis=Math.round(rnd()*12),city=cities[Math.floor(rnd()*4)];
+    const score=vis*8+inc/60-age*0.4+(city==="Baghdad"?6:0)+(rnd()-0.5)*30;s+=`${age},${inc},${vis},${city},${score>55?"yes":"no"}\n`}
+  return s;
+}
+/*CORE_END*/
+
+const I18N={
+ar:{title:"🧠 مختبر التعلّم الآلي بدون كود",subtitle:"ارفع بياناتك الحقيقية (CSV)، درّب 4 نماذج ذكاء اصطناعي حقيقية داخل متصفحك، قارن دقتها، تنبّأ ببيانات جديدة وصدّر النموذج. لا تُرسل بياناتك لأي خادم.",credit:"المبرمج مرتضى · Programmer Mortada",kRows:"صفوف البيانات",kCols:"الأعمدة",kClasses:"فئات الهدف",kMissing:"قيم مفقودة %",kBest:"أفضل دقة اختبار",kTime:"زمن التدريب (ms)",kPreds:"تنبؤات أُجريت",s1:"1) بياناتك",s1h:"الصق CSV أو ارفع ملفاً. الصف الأول أسماء الأعمدة، وعمود واحد هو الهدف (الفئة). أو جرّب بيانات مثال مُعلَّمة بوضوح للتجربة فقط، ثم استبدلها ببياناتك.",load:"تحميل البيانات",sample1:"مثال: نجاح الطلاب",sample2:"مثال: شراء العميل",clear:"مسح",preview:"معاينة البيانات",balance:"توازن فئات الهدف",empty:"لا بيانات بعد.",s2:"2) إعداد التدريب",target:"عمود الهدف",testRatio:"نسبة الاختبار",seed:"البذرة",depth:"عمق الشجرة",epochs:"دورات الانحدار",features:"الأعمدة المستخدمة كمدخلات (features):",train:"🚀 درّب النماذج الأربعة وقارنها",honest:"بصراحة: تصنيف فقط (فئات)، يعمل محلياً بالكامل، الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود، والقيم المفقودة تُملأ بوسيط/منوال بيانات التدريب. الدقة محسوبة على بيانات اختبار لم يرها النموذج أثناء التدريب.",s3:"3) لوحة النتائج — مقارنة النماذج",noResults:"درّب أولاً لتظهر النتائج الحقيقية هنا.",accChart:"دقة كل نموذج",importance:"أهمية المدخلات (Permutation — أفضل نموذج)",confusion:"مصفوفة الالتباس (أفضل نموذج) — الصف: الحقيقي، العمود: المتوقَّع",useModel:"النموذج المستخدم للتنبؤ والتصدير",exportModel:"⬇ تصدير النموذج JSON",exportPreds:"⬇ تصدير تنبؤات الاختبار CSV",importModel:"استيراد نموذج:",s4:"4) تنبّأ ببيانات جديدة",trainFirst:"درّب نموذجاً أو استورد نموذجاً مصدَّراً أولاً.",predict:"تنبّأ",logT:"سجل الأحداث الحقيقي",foot:"كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.",
+model:"النموذج",acc:"الدقة",prec:"Precision",rec:"Recall",f1:"F1",loaded:"حُمّلت البيانات",rows:"صف",trained:"اكتمل التدريب",bestIs:"الأفضل",predicted:"تنبؤ",exported:"صُدّر",imported:"استُورد نموذج",cleared:"مُسحت البيانات",errFew:"تحتاج 10 صفوف على الأقل وعمودين على الأقل.",errTarget:"اختر هدفاً فيه فئتان على الأقل ولا يزيد عن 20 فئة، ومدخلاً واحداً على الأقل.",errTrain:"درّب أو استورد نموذجاً أولاً.",errParse:"تعذّر قراءة البيانات. تأكد من صيغة CSV.",sampleLoaded:"حُمّلت بيانات مثال للتجربة فقط — استبدلها ببياناتك الحقيقية.",numeric:"رقمي",categorical:"نصي",missing:"مفقود",unique:"قيم فريدة",prediction:"التنبؤ",trainRows:"تدريب",testRows:"اختبار"},
+en:{title:"🧠 No-Code Machine Learning Lab",subtitle:"Upload your real CSV, train 4 real AI models inside your browser, compare their accuracy, predict new data and export the model. Your data never leaves your device.",credit:"Programmer Mortada · المبرمج مرتضى",kRows:"Data rows",kCols:"Columns",kClasses:"Target classes",kMissing:"Missing values %",kBest:"Best test accuracy",kTime:"Training time (ms)",kPreds:"Predictions made",s1:"1) Your data",s1h:"Paste a CSV or upload a file. First row = column names; one column is the target class. Or try clearly-labelled example data, then replace it with your own.",load:"Load data",sample1:"Example: student success",sample2:"Example: customer purchase",clear:"Clear",preview:"Data preview",balance:"Target class balance",empty:"No data yet.",s2:"2) Training setup",target:"Target column",testRatio:"Test ratio",seed:"Seed",depth:"Tree depth",epochs:"Regression epochs",features:"Input columns (features):",train:"🚀 Train & compare all 4 models",honest:"Honestly: classification only, fully local, text columns are one-hot encoded (max 20 values each), missing values filled with training median/mode. Accuracy is measured on held-out test data the model never saw in training.",s3:"3) Results dashboard — model comparison",noResults:"Train first to see real results here.",accChart:"Accuracy per model",importance:"Feature importance (permutation — best model)",confusion:"Confusion matrix (best model) — row: actual, column: predicted",useModel:"Model used for prediction & export",exportModel:"⬇ Export model JSON",exportPreds:"⬇ Export test predictions CSV",importModel:"Import model:",s4:"4) Predict new data",trainFirst:"Train a model or import an exported model first.",predict:"Predict",logT:"Real event log",foot:"All computation is real and runs on your device: Logistic Regression (Softmax + Gradient Descent), CART Decision Tree (Gini), KNN, and Gaussian Naive Bayes.",
+model:"Model",acc:"Accuracy",prec:"Precision",rec:"Recall",f1:"F1",loaded:"Data loaded",rows:"rows",trained:"Training complete",bestIs:"Best",predicted:"Prediction",exported:"Exported",imported:"Model imported",cleared:"Data cleared",errFew:"Need at least 10 rows and 2 columns.",errTarget:"Pick a target with 2–20 classes and at least one feature.",errTrain:"Train or import a model first.",errParse:"Could not parse data. Check the CSV format.",sampleLoaded:"Example data loaded for trying only — replace it with your real data.",numeric:"numeric",categorical:"categorical",missing:"missing",unique:"unique",prediction:"Prediction",trainRows:"train",testRows:"test"}
+};
+const MODEL_NAMES={logreg:{ar:"الانحدار اللوجستي",en:"Logistic Regression"},tree:{ar:"شجرة القرار",en:"Decision Tree"},knn:{ar:"KNN الجيران",en:"K-Nearest Neighbors"},nb:{ar:"Naive Bayes",en:"Gaussian Naive Bayes"}};
+let lang=localStorage.getItem("mllab-lang")||"ar";
+let data={headers:[],rows:[]},trained=null,predCount=+(localStorage.getItem("mllab-preds")||0);
+const $=id=>document.getElementById(id);
+const t=k=>I18N[lang][k]||k;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function logEvent(txt){const li=document.createElement("li");li.innerHTML=`<b>${new Date().toLocaleTimeString()}</b> ${esc(txt)}`;$("log").prepend(li)}
+function showMsg(txt,ok){const m=$("msg");m.textContent=txt;m.className="msg "+(ok?"ok":"err")}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  $("langBtn").textContent=lang==="ar"?"English":"العربية";
+  localStorage.setItem("mllab-lang",lang);
+  if(data.rows.length)renderData(); if(trained)renderResults();
+}
+function drawBars(canvas,labels,values,color){
+  const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);
+  if(!labels.length){ctx.fillStyle="#9aa6c7";ctx.font="16px sans-serif";ctx.fillText("—",20,40);return}
+  const max=Math.max(...values,0.0001),bw=Math.min(90,(W-40)/labels.length-14);
+  labels.forEach((lb,i)=>{const h=(H-70)*(values[i]/max),x=30+i*((W-40)/labels.length),y=H-45-h;
+    ctx.fillStyle=color||"#6c8cff";ctx.beginPath();ctx.roundRect(x,y,bw,h,6);ctx.fill();
+    ctx.fillStyle="#eef1ff";ctx.font="bold 13px sans-serif";ctx.textAlign="center";
+    ctx.fillText(values[i]<=1?(values[i]*100).toFixed(1)+"%":String(values[i]),x+bw/2,y-6);
+    ctx.fillStyle="#9aa6c7";ctx.font="12px sans-serif";
+    const label=String(lb).length>14?String(lb).slice(0,13)+"…":String(lb);
+    ctx.fillText(label,x+bw/2,H-22);});
+}
+function classCounts(rows,target){const c={};rows.forEach(r=>c[r[target]]=(c[r[target]]||0)+1);return c}
+function renderData(){
+  $("kRows").textContent=data.rows.length;$("kCols").textContent=data.headers.length;
+  const total=data.rows.length*data.headers.length;
+  const miss=data.rows.reduce((a,r)=>a+data.headers.filter(h=>r[h]==="").length,0);
+  $("kMissing").textContent=total?(100*miss/total).toFixed(1)+"%":"—";
+  const target=$("target").value;
+  const counts=target?classCounts(data.rows,target):{};
+  $("kClasses").textContent=Object.keys(counts).length||"—";
+  drawBars($("balanceChart"),Object.keys(counts),Object.values(counts),"#22c7a9");
+  const head="<tr>"+data.headers.map(h=>`<th>${esc(h)}</th>`).join("")+"</tr>";
+  const body=data.rows.slice(0,12).map(r=>"<tr>"+data.headers.map(h=>`<td>${esc(r[h])}</td>`).join("")+"</tr>").join("");
+  $("preview").innerHTML=`<table>${head}${body}</table>`;
+  $("colStats").innerHTML=data.headers.map(h=>{
+    const vals=data.rows.map(r=>r[h]),non=vals.filter(v=>v!=="");
+    const type=non.length&&non.filter(isNum).length/non.length>=0.8?t("numeric"):t("categorical");
+    return `${esc(h)}: ${type} · ${new Set(non).size} ${t("unique")} · ${vals.length-non.length} ${t("missing")}`;
+  }).join("<br>");
+  renderFeatures();
+}
+function renderFeatures(){
+  const target=$("target").value;
+  $("features").innerHTML=data.headers.filter(h=>h!==target).map(h=>
+    `<label><input type="checkbox" class="featChk" value="${esc(h)}" checked> ${esc(h)}</label>`).join("");
+}
+function loadData(text,source){
+  const parsed=parseCSV(text);
+  if(parsed.headers.length<2||parsed.rows.length<10){showMsg(t("errFew"));return false}
+  data=parsed;
+  $("target").innerHTML=data.headers.map(h=>`<option>${esc(h)}</option>`).join("");
+  $("target").value=data.headers[data.headers.length-1];
+  trained=null;$("kBest").textContent="—";$("kTime").textContent="—";renderData();
+  try{localStorage.setItem("mllab-csv",text.slice(0,400000))}catch(e){}
+  showMsg(`${t("loaded")}: ${data.rows.length} ${t("rows")} × ${data.headers.length}`,true);
+  logEvent(`${t("loaded")} (${source}): ${data.rows.length} ${t("rows")}`);
+  return true;
+}
+function trainAll(){
+  if(!data.rows.length){showMsg(t("errParse"));return}
+  const target=$("target").value;
+  const features=[...document.querySelectorAll(".featChk:checked")].map(c=>c.value);
+  const classes=[...new Set(data.rows.map(r=>r[target]).filter(v=>v!==""))];
+  if(!features.length||classes.length<2||classes.length>20){showMsg(t("errTarget"));return}
+  const rows=data.rows.filter(r=>r[target]!=="");
+  const ratio=+$("testRatio").value/100,seed=+$("seed").value||42;
+  const {train,test}=stratifiedSplit(rows,target,ratio,seed);
+  if(!test.length||train.length<5){showMsg(t("errFew"));return}
+  const enc=buildEncoder(train,features);
+  const Xtr=train.map(r=>encodeRow(enc,r)),Xte=test.map(r=>encodeRow(enc,r));
+  const ytr=train.map(r=>classes.indexOf(r[target])),yte=test.map(r=>classes.indexOf(r[target]));
+  const t0=performance.now();
+  const models={
+    logreg:trainLogReg(Xtr,ytr,classes.length,Math.min(3000,Math.max(10,+$("epochs").value||300))),
+    tree:trainTree(Xtr,ytr,classes.length,Math.min(16,Math.max(1,+$("depth").value||6))),
+    knn:trainKNN(Xtr,ytr,Math.max(1,+$("kval").value||5)),
+    nb:trainNB(Xtr,ytr,classes.length)
+  };
+  const results={};
+  for(const key of Object.keys(models)){
+    const pred=Xte.map(x=>{const p=predictProba(models[key],x,classes.length);return p.indexOf(Math.max(...p))});
+    results[key]={model:models[key],metrics:metrics(yte,pred,classes.length),pred};
+  }
+  const ms=Math.round(performance.now()-t0);
+  const best=Object.keys(results).sort((a,b)=>results[b].metrics.accuracy-results[a].metrics.accuracy)[0];
+  // permutation importance of best model, grouped by original feature
+  const groups=[];let pos=0;
+  enc.cols.forEach(c=>{const n=c.type==="numeric"?1:c.cats.length;groups.push({name:c.name,idx:[...Array(n).keys()].map(i=>pos+i)});pos+=n});
+  const baseAcc=results[best].metrics.accuracy,rnd=mulberry32(seed+99);
+  const importance=groups.map(g=>{
+    const Xp=Xte.map(x=>[...x]);const order=Xp.map((_,i)=>i);
+    for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+    const orig=Xte.map(x=>g.idx.map(j=>x[j]));
+    Xp.forEach((x,i)=>g.idx.forEach((j,k)=>x[j]=orig[order[i]][k]));
+    const pred=Xp.map(x=>{const p=predictProba(models[best],x,classes.length);return p.indexOf(Math.max(...p))});
+    return{name:g.name,drop:Math.max(0,baseAcc-metrics(yte,pred,classes.length).accuracy)};
+  }).sort((a,b)=>b.drop-a.drop);
+  trained={target,features,classes,enc,results,best,importance,test,yte,trainCount:train.length,ms};
+  $("kBest").textContent=(baseAcc*100).toFixed(1)+"%";$("kTime").textContent=ms;
+  $("useModel").innerHTML=Object.keys(models).map(k=>`<option value="${k}">${MODEL_NAMES[k][lang]}</option>`).join("");
+  $("useModel").value=best;
+  renderResults();renderPredictForm();
+  showMsg(`${t("trained")} · ${t("trainRows")} ${train.length} / ${t("testRows")} ${test.length} · ${t("bestIs")}: ${MODEL_NAMES[best][lang]} ${(baseAcc*100).toFixed(1)}%`,true);
+  logEvent(`${t("trained")}: ${t("bestIs")} ${MODEL_NAMES[best][lang]} ${(baseAcc*100).toFixed(1)}% (${ms}ms)`);
+}
+function renderResults(){
+  if(!trained)return;
+  const keys=Object.keys(trained.results);
+  $("results").innerHTML=`<table><tr><th>${t("model")}</th><th>${t("acc")}</th><th>${t("prec")}</th><th>${t("rec")}</th><th>${t("f1")}</th></tr>`+
+    keys.map(k=>{const m=trained.results[k].metrics;
+      return`<tr${k===trained.best?' style="background:#12312b;font-weight:700"':""}><td>${MODEL_NAMES[k][lang]}${k===trained.best?" 🏆":""}</td><td>${(m.accuracy*100).toFixed(1)}%</td><td>${m.precision.toFixed(3)}</td><td>${m.recall.toFixed(3)}</td><td>${m.f1.toFixed(3)}</td></tr>`}).join("")+"</table>";
+  drawBars($("accChart"),keys.map(k=>MODEL_NAMES[k][lang]),keys.map(k=>trained.results[k].metrics.accuracy));
+  drawBars($("impChart"),trained.importance.map(i=>i.name),trained.importance.map(i=>i.drop),"#ffb84d");
+  const conf=trained.results[trained.best].metrics.confusion;
+  $("confusion").innerHTML="<table><tr><th></th>"+trained.classes.map(c=>`<th>${esc(c)}</th>`).join("")+"</tr>"+
+    conf.map((row,i)=>`<tr><th>${esc(trained.classes[i])}</th>`+row.map((v,j)=>`<td${i===j?' style="background:#12312b;font-weight:800"':""}>${v}</td>`).join("")+"</tr>").join("")+"</table>";
+}
+function activeBundle(){
+  if(!trained)return null;
+  const key=$("useModel").value||trained.best;
+  return{key,model:trained.results[key].model,enc:trained.enc,classes:trained.classes,features:trained.features,target:trained.target};
+}
+function renderPredictForm(){
+  const b=activeBundle();if(!b)return;
+  $("predictForm").innerHTML=`<div class="grid">`+b.enc.cols.map(c=>{
+    if(c.type==="numeric")return`<label>${esc(c.name)}<br><input type="number" step="any" id="pf-${esc(c.name)}" value="${c.median}"></label>`;
+    return`<label>${esc(c.name)}<br><select id="pf-${esc(c.name)}">${c.cats.map(v=>`<option${v===c.mode?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`;
+  }).join("")+"</div>";
+}
+function doPredict(){
+  const b=activeBundle();if(!b){showMsg(t("errTrain"));return}
+  const row={};b.features.forEach(f=>{const el=document.getElementById("pf-"+f);row[f]=el?el.value:""});
+  const p=predictProba(b.model,encodeRow(b.enc,row),b.classes.length);
+  const best=p.indexOf(Math.max(...p));
+  predCount++;localStorage.setItem("mllab-preds",predCount);$("kPreds").textContent=predCount;
+  $("predictOut").innerHTML=`<p class="pred">${t("prediction")}: ${esc(b.classes[best])} (${(p[best]*100).toFixed(1)}%)</p>`+
+    b.classes.map((c,i)=>`<div class="prow"><span>${esc(c)}</span><div class="bar"><i style="width:${(p[i]*100).toFixed(1)}%"></i></div><span>${(p[i]*100).toFixed(1)}%</span></div>`).join("");
+  logEvent(`${t("predicted")} (${MODEL_NAMES[b.key][lang]}): ${b.classes[best]} ${(p[best]*100).toFixed(1)}%`);
+}
+function download(name,content,type){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);logEvent(`${t("exported")}: ${name}`);
+}
+$("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";applyLang();if(trained)renderPredictForm()};
+$("loadBtn").onclick=()=>loadData($("csv").value,"paste");
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(txt=>{$("csv").value=txt;loadData(txt,f.name)})};
+$("sample1").onclick=()=>{$("csv").value=sampleStudents();if(loadData($("csv").value,"sample"))showMsg(t("sampleLoaded"),true)};
+$("sample2").onclick=()=>{$("csv").value=sampleCustomers();if(loadData($("csv").value,"sample"))showMsg(t("sampleLoaded"),true)};
+$("clearBtn").onclick=()=>{data={headers:[],rows:[]};trained=null;$("csv").value="";localStorage.removeItem("mllab-csv");
+  $("kRows").textContent=0;$("kCols").textContent=0;$("kClasses").textContent="—";$("kMissing").textContent="—";$("kBest").textContent="—";$("kTime").textContent="—";
+  $("preview").innerHTML=`<p class="hint">${t("empty")}</p>`;$("features").innerHTML="";$("target").innerHTML="";logEvent(t("cleared"))};
+$("target").onchange=renderData;
+$("testRatio").oninput=e=>$("testRatioVal").textContent=e.target.value+"%";
+$("trainBtn").onclick=trainAll;
+$("useModel").onchange=renderPredictForm;
+$("predictBtn").onclick=doPredict;
+$("exportModel").onclick=()=>{const b=activeBundle();if(!b){showMsg(t("errTrain"));return}
+  download("ml-model-"+b.key+".json",JSON.stringify({app:"no-code-ml-lab",author:"Programmer Mortada / المبرمج مرتضى",modelType:b.key,target:b.target,features:b.features,classes:b.classes,encoder:b.enc,model:b.model},null,2),"application/json")};
+$("exportPreds").onclick=()=>{if(!trained||!trained.test.length){showMsg(t("errTrain"));return}
+  const key=$("useModel").value||trained.best,pred=trained.results[key].pred;
+  const lines=[[...trained.features,"actual_"+trained.target,"predicted_"+trained.target,"correct"].join(",")];
+  trained.test.forEach((r,i)=>lines.push([...trained.features.map(f=>JSON.stringify(r[f]??"")),JSON.stringify(r[trained.target]),JSON.stringify(trained.classes[pred[i]]),pred[i]===trained.yte[i]?"1":"0"].join(",")));
+  download("test-predictions.csv",lines.join("\n"),"text/csv")};
+$("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(txt=>{
+  try{const j=JSON.parse(txt);
+    if(j.app!=="no-code-ml-lab"||!j.model||!j.encoder||!Array.isArray(j.classes)||j.classes.length<2||!Array.isArray(j.features)||!j.features.length||!MODEL_NAMES[j.modelType]||!Array.isArray(j.encoder.cols))throw new Error("bad");
+    trained={target:j.target,features:j.features,classes:j.classes,enc:j.encoder,best:j.modelType,importance:[],
+      results:{[j.modelType]:{model:j.model,metrics:{accuracy:0,precision:0,recall:0,f1:0,confusion:j.classes.map(()=>j.classes.map(()=>0))},pred:[]}},test:[],yte:[]};
+    $("useModel").innerHTML=`<option value="${j.modelType}">${MODEL_NAMES[j.modelType][lang]}</option>`;
+    $("kBest").textContent="—";$("kTime").textContent="—";renderPredictForm();showMsg(`${t("imported")}: ${MODEL_NAMES[j.modelType][lang]}`,true);logEvent(`${t("imported")}: ${f.name}`);
+  }catch(err){showMsg(t("errParse"))}})};
+$("kPreds").textContent=predCount;
+applyLang();
+const saved=localStorage.getItem("mllab-csv");
+if(saved){$("csv").value=saved;loadData(saved,"saved")}
+logEvent(lang==="ar"?"جاهز — الصق بياناتك أو جرّب مثالاً":"Ready — paste your data or try an example");
+</script>
+</body>
+</html>
