@@ -1,3 +1,17 @@
+<!-- discoverability-v1 -->
+<div align="center">
+
+<img src="assets/banner.svg" alt="No-Code ML Lab | مختبر التعلّم الآلي بدون كود" width="100%"/>
+
+[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-Open_Now-e11d2e?style=for-the-badge)](https://murtaza-omr.github.io/no-code-ml-lab/)
+[![GitHub Stars](https://img.shields.io/github/stars/Murtaza-omr/no-code-ml-lab?style=for-the-badge&color=yellow)](https://github.com/Murtaza-omr/no-code-ml-lab/stargazers)
+[![Last Commit](https://img.shields.io/github/last-commit/Murtaza-omr/no-code-ml-lab?style=for-the-badge)](https://github.com/Murtaza-omr/no-code-ml-lab/commits)
+[![Arabic / English](https://img.shields.io/badge/Arabic_%2F_English-bilingual-green?style=for-the-badge)](https://murtaza-omr.github.io/no-code-ml-lab/)
+
+### ▶️ [جرّبه الآن مباشرة | Try the Live Demo](https://murtaza-omr.github.io/no-code-ml-lab/)
+
+</div>
+
 # 🧠 مختبر التعلّم الآلي بدون كود | No-Code ML Lab
 
 **المبرمج مرتضى · Programmer Mortada**
@@ -45,3 +59,14 @@ Honest limits: classification only (2–20 classes), text columns one-hot encode
 **الاعتماد | Credit:** المبرمج مرتضى · Programmer Mortada
 تمت ترقية لوحة التحكم الحية والتصميم والحركات المتحركة | Live dashboard, design and animation upgraded.
 أُضيف مساعد «صابونة AI» داخل التطبيق (كرة حمراء بعينين تتبعان المؤشر، يجيب عن المشروع وبياناتك الحقيقية، مع خيار ربط مفتاح AI الخاص بك) | Added the in-app «Sabouna AI» assistant (red ball with pointer-tracking eyes, answers about the project and your real data, optional connect-your-own-AI-key).
+
+---
+
+## 🔎 كلمات بحث | Keywords
+
+**English:** no-code machine learning, train ML models in browser, CSV classifier, logistic regression, decision tree, KNN, naive Bayes, confusion matrix, Arabic RTL, bilingual web app, real dashboard, Sabouna AI assistant, Programmer Mortada.
+
+**بالعربي:** تعلم آلي بدون كود، تدريب نماذج بالمتصفح، تصنيف CSV، مصفوفة التباس، تطبيق ويب عربي إنجليزي، لوحة تحكم حقيقية، مساعد صابونة AI، المبرمج مرتضى.
+
+**Topics:** `machine-learning · no-code · automl · classification · csv · logistic-regression · decision-tree · knn · arabic`
+
