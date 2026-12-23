@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مختبر التعلّم الآلي بدون كود | No-Code ML Lab — المبرمج مرتضى</title>
-<meta name="description" content="Train real machine-learning models in your browser from your own CSV. By Programmer Mortada / المبرمج مرتضى">
+<title>مختبر التعلّم الآلي بدون كود | No-Code ML Lab — المطور مرتضى</title>
+<meta name="description" content="Train real machine-learning models in your browser from your own CSV. By Developer Mortada / المطور مرتضى">
 <style>
 :root{--bg:#070b1a;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(148,170,255,.18);--txt:#f2f5ff;--mut:#a7b3d9;--acc:#7c8cff;--acc2:#2ee6b8;--acc3:#c084fc;--warn:#ffb84d;--bad:#ff6b7a;--r:20px;--shadow:0 18px 50px rgba(0,0,0,.42)}
 *{box-sizing:border-box}
@@ -153,25 +153,18 @@ input[type=checkbox]{accent-color:var(--acc2)}
 .sab-head h3{margin:0;font-size:16px}
 .sab-head p{margin:2px 0 0;font-size:12px;color:var(--mut)}
 .sab-close{margin-inline-start:auto;background:transparent;border:1px solid var(--line);color:#eef1ff;border-radius:10px;width:32px;height:32px;font-size:16px;cursor:pointer}
-.sab-mode{padding:8px 15px;font-size:12px;color:#ffd9a8;background:rgba(255,184,77,.1);border-bottom:1px solid var(--line);line-height:1.55}
-.sab-mode.on{color:#b9ffe9;background:rgba(46,230,184,.1)}
+.sab-mode{padding:8px 15px;font-size:12px;color:#b9ffe9;background:rgba(46,230,184,.1);border-bottom:1px solid var(--line);line-height:1.55}
 .sab-msgs{flex:1;overflow-y:auto;padding:13px 14px;display:flex;flex-direction:column;gap:9px;min-height:150px}
 .sab-msg{max-width:88%;padding:9px 12px;border-radius:15px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;animation:rise .35s ease both}
 .sab-msg.bot{align-self:flex-start;background:rgba(124,140,255,.16);border:1px solid rgba(124,140,255,.35);border-bottom-inline-start-radius:4px}
 .sab-msg.user{align-self:flex-end;background:rgba(46,230,184,.16);border:1px solid rgba(46,230,184,.4);border-bottom-inline-end-radius:4px}
+.sab-msg.thinking{opacity:.75;font-style:italic}
 .sab-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
 .sab-chip{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#dbe4ff;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;transition:border-color .2s,transform .2s}
 .sab-chip:hover{border-color:#f43f4e;transform:translateY(-1px)}
 .sab-inputrow{display:flex;gap:8px;padding:11px 14px;border-top:1px solid var(--line)}
 .sab-inputrow input{flex:1;min-width:0}
 .sab-send{background:linear-gradient(135deg,#f43f4e,#c40f24);color:#fff;border:none;border-radius:12px;padding:0 17px;font-weight:700;cursor:pointer}
-.sab-settings{border-top:1px solid var(--line);padding:9px 15px 13px;font-size:12.5px}
-.sab-settings summary{cursor:pointer;color:#ffb3ba;font-weight:700}
-.sab-settings label{display:block;margin-top:9px;color:var(--mut)}
-.sab-settings input{width:100%;margin-top:4px;box-sizing:border-box}
-.sab-settings .sab-note{color:var(--mut);line-height:1.6;margin:8px 0 0}
-.sab-settings .row{margin-top:10px}
-.sab-keystate{margin-top:8px;color:#b9ffe9}
 @media(max-width:640px){.sab-btn{bottom:14px;inset-inline-end:14px;width:58px;height:58px}.sab-ball{width:58px;height:58px}.sab-eyes{top:20px}.sab-panel{bottom:84px;inset-inline-end:12px}}
 </style>
 </head>
@@ -193,7 +186,7 @@ input[type=checkbox]{accent-color:var(--acc2)}
     </div>
   </div>
   <div class="hero-side">
-    <span class="credit" data-i18n="credit">المبرمج مرتضى · Programmer Mortada</span>
+    <span class="credit" data-i18n="credit">المطور مرتضى · Developer Mortada</span>
     <button id="langBtn">English</button>
   </div>
 </header>
@@ -272,7 +265,7 @@ input[type=checkbox]{accent-color:var(--acc2)}
   <div class="feat" id="features"></div>
   <div class="row"><button class="good" id="trainBtn"><svg class="ic rocket" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15c5-4 7-9 7-13-4 0-9 2-13 7l-3 7 7-3c.6.7 1.3 1.4 2 2Z"/><circle cx="14.5" cy="9.5" r="1.8"/><path d="M5 15c-1.5.5-2.5 2-3 5 3-.5 4.5-1.5 5-3"/></svg><span id="trainLabel" data-i18n="train">درّب النماذج الأربعة وقارنها</span></button></div>
   <div class="progress" id="trainProgress" aria-hidden="true"><i></i></div>
-  <p class="hint" data-i18n="honest">بصراحة: تصنيف فقط (فئات)، يعمل محلياً بالكامل، الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود، والقيم المفقودة تُملأ بوسيط/منوال بيانات التدريب. الدقة محسوبة على بيانات اختبار لم يرها النموذج أثناء التدريب.</p>
+  <p class="hint" data-i18n="honest">بصراحة: تصنيف فقط (فئات)، والتدريب يعمل محلياً بالكامل على جهازك، الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود، والقيم المفقودة تُملأ بوسيط/منوال بيانات التدريب. الدقة محسوبة على بيانات اختبار لم يرها النموذج أثناء التدريب.</p>
 </section>
 
 <section class="card reveal" style="--d:.26s">
@@ -299,7 +292,7 @@ input[type=checkbox]{accent-color:var(--acc2)}
   <div id="predictOut"></div>
 </section>
 
-<footer class="reveal" style="--d:.38s"><span class="credit" data-i18n="credit">المبرمج مرتضى · Programmer Mortada</span><br><span data-i18n="foot">كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.</span></footer>
+<footer class="reveal" style="--d:.38s"><span class="credit" data-i18n="credit">المطور مرتضى · Developer Mortada</span><br><span data-i18n="foot">كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.</span></footer>
 </div>
 
 
@@ -309,7 +302,7 @@ input[type=checkbox]{accent-color:var(--acc2)}
 <section class="sab-panel" id="sabPanel" role="dialog" aria-modal="false" aria-labelledby="sabTitle">
   <div class="sab-head">
     <span class="sab-mini" aria-hidden="true"><i></i><i></i></span>
-    <div><h3 id="sabTitle" data-i18n="sabTitle">صابونة AI</h3><p data-i18n="sabSub">مساعد هذا المشروع — يجيب من بياناتك الحقيقية</p></div>
+    <div><h3 id="sabTitle" data-i18n="sabTitle">صابونة AI</h3><p data-i18n="sabSub">مساعد هذا المشروع — أسئلة المشروع هنا، والأسئلة العامة من موقع صابونة AI</p></div>
     <button class="sab-close" id="sabClose" type="button" aria-label="إغلاق">✕</button>
   </div>
   <div class="sab-mode" id="sabMode"></div>
@@ -319,18 +312,6 @@ input[type=checkbox]{accent-color:var(--acc2)}
     <input id="sabInput" type="text" autocomplete="off">
     <button class="sab-send" id="sabSend" type="button" data-i18n="sabSend">اسأل</button>
   </div>
-  <details class="sab-settings" id="sabSettings">
-    <summary data-i18n="sabConnect">ربط ذكاء اصطناعي حقيقي (اختياري)</summary>
-    <p class="sab-note" data-i18n="sabConnectNote">الصق مفتاح API الخاص بك أنت فقط. يُحفظ في متصفحك وحده (localStorage) ويُرسل لمزوّد الذكاء فقط، ولا يوجد أي مفتاح جاهز داخل الكود. بدونه أبقى خبير هذا المشروع وأجيب عن أسئلته وبياناتك.</p>
-    <label><span data-i18n="sabBase">عنوان المزوّد (Base URL)</span><input id="sabBase" type="url" dir="ltr" value="https://api.openai.com/v1" autocomplete="off"></label>
-    <label><span data-i18n="sabModel">اسم النموذج</span><input id="sabModel" type="text" dir="ltr" placeholder="gpt-4o-mini" autocomplete="off"></label>
-    <label><span data-i18n="sabKey">مفتاح API الخاص بك</span><input id="sabKey" type="password" dir="ltr" autocomplete="off"></label>
-    <div class="row">
-      <button id="sabSaveKey" type="button" data-i18n="sabSaveKey">حفظ المفتاح</button>
-      <button id="sabClearKey" type="button" data-i18n="sabClearKey">مسح المفتاح</button>
-    </div>
-    <div class="sab-keystate" id="sabKeyState"></div>
-  </details>
 </section>
 
 <script>
@@ -477,10 +458,10 @@ function sampleCustomers(){
 /*CORE_END*/
 
 const I18N={
-ar:{title:"مختبر التعلّم الآلي بدون كود",subtitle:"ارفع بياناتك الحقيقية (CSV)، درّب 4 نماذج ذكاء اصطناعي حقيقية داخل متصفحك، قارن دقتها، تنبّأ ببيانات جديدة وصدّر النموذج. لا تُرسل بياناتك لأي خادم.",credit:"المبرمج مرتضى · Programmer Mortada",dashT:"لوحة التحكم الحية",dashSub:"مؤشرات حقيقية محسوبة لحظياً من بياناتك ونماذجك — لا أرقام تجميلية. حمّل بياناتك ودرّب لتراها تتحرك.",statusNoData:"بانتظار البيانات",statusData:"البيانات جاهزة للتدريب",statusTrained:"النماذج مدرّبة",kRows:"صفوف البيانات",kCols:"الأعمدة",kClasses:"فئات الهدف",kMissing:"قيم مفقودة %",kModels:"نماذج مدرّبة / جاهزة",kBest:"أفضل دقة اختبار",kTime:"زمن التدريب (ms)",kPreds:"تنبؤات أُجريت",kRuns:"جولات تدريب منجزة",emptyDashData:"لا بيانات بعد — حمّل CSV أو جرّب مثالاً لتظهر فئات الهدف الحقيقية هنا.",emptyDashTrain:"لم يُدرَّب أي نموذج بعد — درّب النماذج الأربعة لتظهر دقتها الحقيقية على بيانات الاختبار.",lastRunT:"آخر جولة تدريب",neverTrained:"لا جولات تدريب بعد في هذا المتصفح.",lastRunAt:"آخر تدريب",onRows:"على",trainingNow:"جارٍ التدريب…",s1:"بياناتك",s1h:"الصق CSV أو ارفع ملفاً. الصف الأول أسماء الأعمدة، وعمود واحد هو الهدف (الفئة). أو جرّب بيانات مثال مُعلَّمة بوضوح للتجربة فقط، ثم استبدلها ببياناتك.",load:"تحميل البيانات",sample1:"مثال: نجاح الطلاب",sample2:"مثال: شراء العميل",clear:"مسح",preview:"معاينة البيانات",balance:"توازن فئات الهدف",empty:"لا بيانات بعد.",s2:"إعداد التدريب",target:"عمود الهدف",testRatio:"نسبة الاختبار",seed:"البذرة",depth:"عمق الشجرة",epochs:"دورات الانحدار",features:"الأعمدة المستخدمة كمدخلات (features):",train:"درّب النماذج الأربعة وقارنها",honest:"بصراحة: تصنيف فقط (فئات)، يعمل محلياً بالكامل، الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود، والقيم المفقودة تُملأ بوسيط/منوال بيانات التدريب. الدقة محسوبة على بيانات اختبار لم يرها النموذج أثناء التدريب.",s3:"لوحة النتائج — مقارنة النماذج",noResults:"درّب أولاً لتظهر النتائج الحقيقية هنا.",accChart:"دقة كل نموذج",importance:"أهمية المدخلات (Permutation — أفضل نموذج)",confusion:"مصفوفة الالتباس (أفضل نموذج) — الصف: الحقيقي، العمود: المتوقَّع",useModel:"النموذج المستخدم للتنبؤ والتصدير",exportModel:"تصدير النموذج JSON",exportPreds:"تصدير تنبؤات الاختبار CSV",importModel:"استيراد نموذج:",s4:"تنبّأ ببيانات جديدة",trainFirst:"درّب نموذجاً أو استورد نموذجاً مصدَّراً أولاً.",predict:"تنبّأ",logT:"سجل الأحداث الحقيقي",foot:"كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.",
-model:"النموذج",acc:"الدقة",prec:"Precision",rec:"Recall",f1:"F1",loaded:"حُمّلت البيانات",rows:"صف",trained:"اكتمل التدريب",bestIs:"الأفضل",predicted:"تنبؤ",exported:"صُدّر",imported:"استُورد نموذج",cleared:"مُسحت البيانات",errFew:"تحتاج 10 صفوف على الأقل وعمودين على الأقل.",errTarget:"اختر هدفاً فيه فئتان على الأقل ولا يزيد عن 20 فئة، ومدخلاً واحداً على الأقل.",errTrain:"درّب أو استورد نموذجاً أولاً.",errParse:"تعذّر قراءة البيانات. تأكد من صيغة CSV.",sampleLoaded:"حُمّلت بيانات مثال للتجربة فقط — استبدلها ببياناتك الحقيقية.",numeric:"رقمي",categorical:"نصي",missing:"مفقود",unique:"قيم فريدة",prediction:"التنبؤ",trainRows:"تدريب",testRows:"اختبار",sabTitle:"صابونة AI",sabSub:"مساعد هذا المشروع — يجيب من بياناتك الحقيقية",sabOpen:"افتح مساعد صابونة AI",sabClose:"إغلاق مساعد صابونة AI",sabPlaceholder:"اسألني عن المشروع أو بياناتك…",sabSend:"اسأل",sabModeLocal:"وضع خبير المشروع: أجيب عن هذا المختبر وبياناتك الحالية من قاعدة معرفة مكتوبة وحسابات حقيقية. لأسئلة عامة، اربط مفتاح API الخاص بك بالأسفل.",sabModeAI:"متصل بمزوّد الذكاء بمفتاحك الخاص: أسئلة المشروع وبياناتك أجيبها محلياً بدقة، والأسئلة العامة تذهب لمزوّدك.",sabConnect:"ربط ذكاء اصطناعي حقيقي (اختياري)",sabConnectNote:"الصق مفتاح API الخاص بك أنت فقط. يُحفظ في متصفحك وحده (localStorage) ويُرسل لمزوّد الذكاء فقط، ولا يوجد أي مفتاح جاهز داخل الكود. بدونه أبقى خبير هذا المشروع وأجيب عن أسئلته وبياناتك.",sabBase:"عنوان المزوّد (Base URL)",sabModel:"اسم النموذج",sabKey:"مفتاح API الخاص بك",sabSaveKey:"حفظ المفتاح",sabClearKey:"مسح المفتاح",sabKeySaved:"المفتاح محفوظ في متصفحك: ••••",sabKeyNone:"لا مفتاح محفوظ.",sabKeyCleared:"مُسح المفتاح من متصفحك.",sabThinking:"جارٍ سؤال مزوّد الذكاء…",sabAiError:"تعذّر الاتصال بمزوّد الذكاء",sabHello:"أهلاً! أنا صابونة AI، مساعد مختبر التعلّم الآلي هذا. اسألني كيف تستخدم أي ميزة، أو عن بياناتك الحالية مثل: كم صف عندي؟ ما أفضل نموذج؟"},
-en:{title:"No-Code Machine Learning Lab",subtitle:"Upload your real CSV, train 4 real AI models inside your browser, compare their accuracy, predict new data and export the model. Your data never leaves your device.",credit:"Programmer Mortada · المبرمج مرتضى",dashT:"Live Dashboard",dashSub:"Real indicators computed live from your data and models — no decorative numbers. Load data and train to watch them move.",statusNoData:"Waiting for data",statusData:"Data ready to train",statusTrained:"Models trained",kRows:"Data rows",kCols:"Columns",kClasses:"Target classes",kMissing:"Missing values %",kModels:"Models trained / ready",kBest:"Best test accuracy",kTime:"Training time (ms)",kPreds:"Predictions made",kRuns:"Training runs completed",emptyDashData:"No data yet — load a CSV or try an example to see the real target classes here.",emptyDashTrain:"No model trained yet — train the 4 models to see their real held-out test accuracy.",lastRunT:"Last training run",neverTrained:"No training runs yet in this browser.",lastRunAt:"Last trained",onRows:"on",trainingNow:"Training…",s1:"Your data",s1h:"Paste a CSV or upload a file. First row = column names; one column is the target class. Or try clearly-labelled example data, then replace it with your own.",load:"Load data",sample1:"Example: student success",sample2:"Example: customer purchase",clear:"Clear",preview:"Data preview",balance:"Target class balance",empty:"No data yet.",s2:"Training setup",target:"Target column",testRatio:"Test ratio",seed:"Seed",depth:"Tree depth",epochs:"Regression epochs",features:"Input columns (features):",train:"Train & compare all 4 models",honest:"Honestly: classification only, fully local, text columns are one-hot encoded (max 20 values each), missing values filled with training median/mode. Accuracy is measured on held-out test data the model never saw in training.",s3:"Results dashboard — model comparison",noResults:"Train first to see real results here.",accChart:"Accuracy per model",importance:"Feature importance (permutation — best model)",confusion:"Confusion matrix (best model) — row: actual, column: predicted",useModel:"Model used for prediction & export",exportModel:"Export model JSON",exportPreds:"Export test predictions CSV",importModel:"Import model:",s4:"Predict new data",trainFirst:"Train a model or import an exported model first.",predict:"Predict",logT:"Real event log",foot:"All computation is real and runs on your device: Logistic Regression (Softmax + Gradient Descent), CART Decision Tree (Gini), KNN, and Gaussian Naive Bayes.",
-model:"Model",acc:"Accuracy",prec:"Precision",rec:"Recall",f1:"F1",loaded:"Data loaded",rows:"rows",trained:"Training complete",bestIs:"Best",predicted:"Prediction",exported:"Exported",imported:"Model imported",cleared:"Data cleared",errFew:"Need at least 10 rows and 2 columns.",errTarget:"Pick a target with 2–20 classes and at least one feature.",errTrain:"Train or import a model first.",errParse:"Could not parse data. Check the CSV format.",sampleLoaded:"Example data loaded for trying only — replace it with your real data.",numeric:"numeric",categorical:"categorical",missing:"missing",unique:"unique",prediction:"Prediction",trainRows:"train",testRows:"test",sabTitle:"Sabouna AI",sabSub:"This project's assistant — answers from your real data",sabOpen:"Open the Sabouna AI assistant",sabClose:"Close the Sabouna AI assistant",sabPlaceholder:"Ask me about the project or your data…",sabSend:"Ask",sabModeLocal:"Project-expert mode: I answer about this lab and your current data from a written knowledge base and real computations. For general questions, connect your own API key below.",sabModeAI:"Connected to your AI provider with your own key: project and data questions I answer locally and exactly; general questions go to your provider.",sabConnect:"Connect real AI (optional)",sabConnectNote:"Paste only your OWN API key. It is stored only in your browser (localStorage) and sent only to the AI provider; no ready-made key exists in the code. Without it I stay this project's expert and answer about it and your data.",sabBase:"Provider base URL",sabModel:"Model name",sabKey:"Your own API key",sabSaveKey:"Save key",sabClearKey:"Remove key",sabKeySaved:"Key saved in your browser: ••••",sabKeyNone:"No key saved.",sabKeyCleared:"Key removed from your browser.",sabThinking:"Asking your AI provider…",sabAiError:"Could not reach the AI provider",sabHello:"Hi! I am Sabouna AI, the assistant of this ML lab. Ask me how to use any feature, or about your current data, e.g. how many rows do I have? What is the best model?"}
+ar:{title:"مختبر التعلّم الآلي بدون كود",subtitle:"ارفع بياناتك الحقيقية (CSV)، درّب 4 نماذج ذكاء اصطناعي حقيقية داخل متصفحك، قارن دقتها، تنبّأ ببيانات جديدة وصدّر النموذج. لا تُرسل بياناتك لأي خادم.",credit:"المطور مرتضى · Developer Mortada",dashT:"لوحة التحكم الحية",dashSub:"مؤشرات حقيقية محسوبة لحظياً من بياناتك ونماذجك — لا أرقام تجميلية. حمّل بياناتك ودرّب لتراها تتحرك.",statusNoData:"بانتظار البيانات",statusData:"البيانات جاهزة للتدريب",statusTrained:"النماذج مدرّبة",kRows:"صفوف البيانات",kCols:"الأعمدة",kClasses:"فئات الهدف",kMissing:"قيم مفقودة %",kModels:"نماذج مدرّبة / جاهزة",kBest:"أفضل دقة اختبار",kTime:"زمن التدريب (ms)",kPreds:"تنبؤات أُجريت",kRuns:"جولات تدريب منجزة",emptyDashData:"لا بيانات بعد — حمّل CSV أو جرّب مثالاً لتظهر فئات الهدف الحقيقية هنا.",emptyDashTrain:"لم يُدرَّب أي نموذج بعد — درّب النماذج الأربعة لتظهر دقتها الحقيقية على بيانات الاختبار.",lastRunT:"آخر جولة تدريب",neverTrained:"لا جولات تدريب بعد في هذا المتصفح.",lastRunAt:"آخر تدريب",onRows:"على",trainingNow:"جارٍ التدريب…",s1:"بياناتك",s1h:"الصق CSV أو ارفع ملفاً. الصف الأول أسماء الأعمدة، وعمود واحد هو الهدف (الفئة). أو جرّب بيانات مثال مُعلَّمة بوضوح للتجربة فقط، ثم استبدلها ببياناتك.",load:"تحميل البيانات",sample1:"مثال: نجاح الطلاب",sample2:"مثال: شراء العميل",clear:"مسح",preview:"معاينة البيانات",balance:"توازن فئات الهدف",empty:"لا بيانات بعد.",s2:"إعداد التدريب",target:"عمود الهدف",testRatio:"نسبة الاختبار",seed:"البذرة",depth:"عمق الشجرة",epochs:"دورات الانحدار",features:"الأعمدة المستخدمة كمدخلات (features):",train:"درّب النماذج الأربعة وقارنها",honest:"بصراحة: تصنيف فقط (فئات)، والتدريب يعمل محلياً بالكامل على جهازك، الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود، والقيم المفقودة تُملأ بوسيط/منوال بيانات التدريب. الدقة محسوبة على بيانات اختبار لم يرها النموذج أثناء التدريب.",s3:"لوحة النتائج — مقارنة النماذج",noResults:"درّب أولاً لتظهر النتائج الحقيقية هنا.",accChart:"دقة كل نموذج",importance:"أهمية المدخلات (Permutation — أفضل نموذج)",confusion:"مصفوفة الالتباس (أفضل نموذج) — الصف: الحقيقي، العمود: المتوقَّع",useModel:"النموذج المستخدم للتنبؤ والتصدير",exportModel:"تصدير النموذج JSON",exportPreds:"تصدير تنبؤات الاختبار CSV",importModel:"استيراد نموذج:",s4:"تنبّأ ببيانات جديدة",trainFirst:"درّب نموذجاً أو استورد نموذجاً مصدَّراً أولاً.",predict:"تنبّأ",logT:"سجل الأحداث الحقيقي",foot:"كل الحسابات حقيقية وتجري على جهازك: انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes.",
+model:"النموذج",acc:"الدقة",prec:"Precision",rec:"Recall",f1:"F1",loaded:"حُمّلت البيانات",rows:"صف",trained:"اكتمل التدريب",bestIs:"الأفضل",predicted:"تنبؤ",exported:"صُدّر",imported:"استُورد نموذج",cleared:"مُسحت البيانات",errFew:"تحتاج 10 صفوف على الأقل وعمودين على الأقل.",errTarget:"اختر هدفاً فيه فئتان على الأقل ولا يزيد عن 20 فئة، ومدخلاً واحداً على الأقل.",errTrain:"درّب أو استورد نموذجاً أولاً.",errParse:"تعذّر قراءة البيانات. تأكد من صيغة CSV.",sampleLoaded:"حُمّلت بيانات مثال للتجربة فقط — استبدلها ببياناتك الحقيقية.",numeric:"رقمي",categorical:"نصي",missing:"مفقود",unique:"قيم فريدة",prediction:"التنبؤ",trainRows:"تدريب",testRows:"اختبار",sabTitle:"صابونة AI",sabSub:"مساعد هذا المشروع — أسئلة المشروع هنا، والأسئلة العامة من موقع صابونة AI",sabOpen:"افتح مساعد صابونة AI",sabClose:"إغلاق مساعد صابونة AI",sabPlaceholder:"اسألني عن المشروع أو بياناتك أو أي سؤال عام…",sabSend:"اسأل",sabMode:"أسئلة المشروع وبياناتك أجيبها هنا مباشرة بحسابات حقيقية، والأسئلة العامة يجيب عنها موقع صابونة AI نفسه — بدون أي مفتاح. بيانات مشروعك تبقى على جهازك؛ تُرسل الأسئلة العامة فقط إلى موقع صابونة.",sabThinking:"صابونة AI تفكّر…",sabUnavailable:"بصراحة: صابونة AI غير متاحة الآن، حاول بعد قليل. أسئلة المشروع وبياناتك ما زلت أجيب عنها هنا مباشرة.",sabHello:"أهلاً! أنا صابونة AI، مساعد مختبر التعلّم الآلي هذا. اسألني كيف تستخدم أي ميزة، أو عن بياناتك الحالية مثل: كم صف عندي؟ ما أفضل نموذج؟ أو اسأل أي سؤال عام وسيجيب عنه موقع صابونة AI."},
+en:{title:"No-Code Machine Learning Lab",subtitle:"Upload your real CSV, train 4 real AI models inside your browser, compare their accuracy, predict new data and export the model. Your data never leaves your device.",credit:"Developer Mortada · المطور مرتضى",dashT:"Live Dashboard",dashSub:"Real indicators computed live from your data and models — no decorative numbers. Load data and train to watch them move.",statusNoData:"Waiting for data",statusData:"Data ready to train",statusTrained:"Models trained",kRows:"Data rows",kCols:"Columns",kClasses:"Target classes",kMissing:"Missing values %",kModels:"Models trained / ready",kBest:"Best test accuracy",kTime:"Training time (ms)",kPreds:"Predictions made",kRuns:"Training runs completed",emptyDashData:"No data yet — load a CSV or try an example to see the real target classes here.",emptyDashTrain:"No model trained yet — train the 4 models to see their real held-out test accuracy.",lastRunT:"Last training run",neverTrained:"No training runs yet in this browser.",lastRunAt:"Last trained",onRows:"on",trainingNow:"Training…",s1:"Your data",s1h:"Paste a CSV or upload a file. First row = column names; one column is the target class. Or try clearly-labelled example data, then replace it with your own.",load:"Load data",sample1:"Example: student success",sample2:"Example: customer purchase",clear:"Clear",preview:"Data preview",balance:"Target class balance",empty:"No data yet.",s2:"Training setup",target:"Target column",testRatio:"Test ratio",seed:"Seed",depth:"Tree depth",epochs:"Regression epochs",features:"Input columns (features):",train:"Train & compare all 4 models",honest:"Honestly: classification only, training runs fully locally on your device, text columns are one-hot encoded (max 20 values each), missing values filled with training median/mode. Accuracy is measured on held-out test data the model never saw in training.",s3:"Results dashboard — model comparison",noResults:"Train first to see real results here.",accChart:"Accuracy per model",importance:"Feature importance (permutation — best model)",confusion:"Confusion matrix (best model) — row: actual, column: predicted",useModel:"Model used for prediction & export",exportModel:"Export model JSON",exportPreds:"Export test predictions CSV",importModel:"Import model:",s4:"Predict new data",trainFirst:"Train a model or import an exported model first.",predict:"Predict",logT:"Real event log",foot:"All computation is real and runs on your device: Logistic Regression (Softmax + Gradient Descent), CART Decision Tree (Gini), KNN, and Gaussian Naive Bayes.",
+model:"Model",acc:"Accuracy",prec:"Precision",rec:"Recall",f1:"F1",loaded:"Data loaded",rows:"rows",trained:"Training complete",bestIs:"Best",predicted:"Prediction",exported:"Exported",imported:"Model imported",cleared:"Data cleared",errFew:"Need at least 10 rows and 2 columns.",errTarget:"Pick a target with 2–20 classes and at least one feature.",errTrain:"Train or import a model first.",errParse:"Could not parse data. Check the CSV format.",sampleLoaded:"Example data loaded for trying only — replace it with your real data.",numeric:"numeric",categorical:"categorical",missing:"missing",unique:"unique",prediction:"Prediction",trainRows:"train",testRows:"test",sabTitle:"Sabouna AI",sabSub:"This project's assistant — project questions here, general questions from the Sabouna AI site",sabOpen:"Open the Sabouna AI assistant",sabClose:"Close the Sabouna AI assistant",sabPlaceholder:"Ask me about the project, your data, or any general question…",sabSend:"Ask",sabMode:"Project and data questions I answer here directly with real computations; general questions are answered by the Sabouna AI site itself — no key needed. Your project data stays on your device; only general questions are sent to the Sabouna site.",sabThinking:"Sabouna AI is thinking…",sabUnavailable:"Honestly, Sabouna AI is unavailable right now — please try again shortly. Project and data questions I still answer here directly.",sabHello:"Hi! I am Sabouna AI, the assistant of this ML lab. Ask me how to use any feature, or about your current data, e.g. how many rows do I have? What is the best model? Or ask any general question and the Sabouna AI site will answer it."}
 };
 const MODEL_NAMES={logreg:{ar:"الانحدار اللوجستي",en:"Logistic Regression"},tree:{ar:"شجرة القرار",en:"Decision Tree"},knn:{ar:"KNN الجيران",en:"K-Nearest Neighbors"},nb:{ar:"Naive Bayes",en:"Gaussian Naive Bayes"}};
 let lang=localStorage.getItem("mllab-lang")||"ar";
@@ -721,7 +702,7 @@ $("trainBtn").onclick=trainAll;
 $("useModel").onchange=renderPredictForm;
 $("predictBtn").onclick=doPredict;
 $("exportModel").onclick=()=>{const b=activeBundle();if(!b){showMsg(t("errTrain"));return}
-  download("ml-model-"+b.key+".json",JSON.stringify({app:"no-code-ml-lab",author:"Programmer Mortada / المبرمج مرتضى",modelType:b.key,target:b.target,features:b.features,classes:b.classes,encoder:b.enc,model:b.model},null,2),"application/json")};
+  download("ml-model-"+b.key+".json",JSON.stringify({app:"no-code-ml-lab",author:"Developer Mortada / المطور مرتضى",modelType:b.key,target:b.target,features:b.features,classes:b.classes,encoder:b.enc,model:b.model},null,2),"application/json")};
 $("exportPreds").onclick=()=>{if(!trained||!trained.test.length){showMsg(t("errTrain"));return}
   const key=$("useModel").value||trained.best,pred=trained.results[key].pred;
   const lines=[[...trained.features,"actual_"+trained.target,"predicted_"+trained.target,"correct"].join(",")];
@@ -735,12 +716,12 @@ $("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().the
     $("useModel").innerHTML=`<option value="${j.modelType}">${MODEL_NAMES[j.modelType][lang]}</option>`;
     renderPredictForm();updateDashboard();showMsg(`${t("imported")}: ${MODEL_NAMES[j.modelType][lang]}`,true);logEvent(`${t("imported")}: ${f.name}`);
   }catch(err){showMsg(t("errParse"))}})};
-/* ===== Sabouna AI assistant: project knowledge base + live-data answers + optional own-key AI ===== */
+/* ===== Sabouna AI assistant: project knowledge base + live-data answers locally; general questions go to the Sabouna AI site ===== */
 function sabNorm(q){return String(q||"").toLowerCase().replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim()}
 const SAB_KB=[
 ["about",["ما هذا المشروع","عن المشروع","ما هو المختبر","فكره المشروع","what is this","about this project","what does this app do","this project"],
-"هذا مختبر تعلّم آلي بدون كود من المبرمج مرتضى: ترفع بيانات CSV حقيقية، وتدرّب 4 نماذج تصنيف حقيقية داخل متصفحك (انحدار لوجستي، شجرة قرار، KNN، Naive Bayes)، وتقارن دقتها على بيانات اختبار لم ترها، ثم تتنبأ ببيانات جديدة وتصدّر النموذج. كل شيء محلي ولا تُرسل بياناتك لأي خادم.",
-"This is a no-code machine-learning lab by Programmer Mortada: upload real CSV data, train 4 real classification models in your browser (Logistic Regression, Decision Tree, KNN, Gaussian Naive Bayes), compare them on held-out test data, predict new data and export the model. Everything is local; your data is never sent to a server."],
+"هذا مختبر تعلّم آلي بدون كود من المطور مرتضى: ترفع بيانات CSV حقيقية، وتدرّب 4 نماذج تصنيف حقيقية داخل متصفحك (انحدار لوجستي، شجرة قرار، KNN، Naive Bayes)، وتقارن دقتها على بيانات اختبار لم ترها، ثم تتنبأ ببيانات جديدة وتصدّر النموذج. كل حسابات المشروع محلية وبياناتك تبقى على جهازك؛ الأسئلة العامة فقط تُرسل إلى موقع صابونة AI ليجيب عنها.",
+"This is a no-code machine-learning lab by Developer Mortada: upload real CSV data, train 4 real classification models in your browser (Logistic Regression, Decision Tree, KNN, Gaussian Naive Bayes), compare them on held-out test data, predict new data and export the model. All project computation is local and your data stays on your device; only general questions are sent to the Sabouna AI site to be answered."],
 ["load",["كيف احمل","كيف ارفع","تحميل البيانات","رفع ملف","الصق","صيغه csv","ملف csv","how to load","how do i load","upload data","load data","csv file","paste data"],
 "في قسم «بياناتك»: الصق نص CSV في المربع أو ارفع ملفاً ثم اضغط «تحميل البيانات». الصف الأول أسماء الأعمدة، وعمود واحد هو الهدف (الفئة). تحتاج 10 صفوف وعمودين على الأقل. تُحفظ نسخة في متصفحك لتعود كما هي عند إعادة الفتح.",
 "In the 'Your data' section: paste CSV text into the box or upload a file, then click 'Load data'. The first row is column names and one column is the target class. You need at least 10 rows and 2 columns. A copy is kept in your browser so it returns on reload."],
@@ -799,17 +780,17 @@ const SAB_KB=[
 "القيم المفقودة تُملأ من بيانات التدريب فقط: الوسيط للأعمدة الرقمية والمنوال للنصية، حتى لا تتسرب معلومات الاختبار. الأعمدة النصية تُحوَّل One-Hot بحد 20 قيمة لكل عمود؛ عمود نصي بقيم أكثر من ذلك يُختصر لأشهرها.",
 "Missing values are filled from training data only: median for numeric columns, mode for text, so no test information leaks. Text columns are one-hot encoded with a cap of 20 values per column; a text column with more is reduced to its most frequent values."],
 ["privacy",["الخصوصيه","هل ترسل بياناتي","اين تذهب البيانات","privacy","is my data sent","where does my data go","server"],
-"كل الحسابات تجري على جهازك داخل المتصفح؛ بياناتك لا تُرسل لأي خادم. تُحفظ نسخة CSV وعدّادات التنبؤات والجولات في localStorage متصفحك فقط. الاستثناء الوحيد: إن ربطت مفتاح AI الخاص بك، تذهب أسئلتك العامة لمزوّدك أنت.",
-"All computation runs on your device in the browser; your data is not sent to any server. The CSV copy and prediction/run counters live only in your browser's localStorage. The one exception: if you connect your own AI key, your general questions go to your provider."],
+"كل حسابات المشروع تجري على جهازك داخل المتصفح؛ بياناتك (CSV والنماذج والتنبؤات) لا تُرسل لأي خادم وتبقى على جهازك، وتُحفظ نسخة CSV وعدّادات التنبؤات والجولات في localStorage متصفحك فقط. الاستثناء الوحيد: الأسئلة العامة التي لا أجيب عنها محلياً تُرسل إلى موقع صابونة AI نفسه ليجيب عنها — بدون أي مفتاح منك، ودون إرسال بيانات مشروعك.",
+"All project computation runs on your device in the browser; your data (CSV, models, predictions) is not sent to any server and stays on your device, and the CSV copy and prediction/run counters live only in your browser's localStorage. The one exception: general questions I cannot answer locally are sent to the Sabouna AI site itself to be answered — with no key from you, and without sending your project data."],
 ["limits",["حدود المشروع","القيود","ماذا لا يستطيع","limits","limitations","what can it not do","regression values"],
 "بصراحة: تصنيف فقط (توقع فئة، لا قيم رقمية مستمرة)، الهدف من 2 إلى 20 فئة، الأعمدة النصية One-Hot بحد 20 قيمة، ويلزم 10 صفوف على الأقل. بيانات أكبر بكثير قد تبطئ المتصفح لأن كل شيء محلي.",
 "Honestly: classification only (predicting a class, not continuous numbers), target of 2–20 classes, text columns one-hot capped at 20 values, and at least 10 rows required. Much larger data may slow the browser since everything is local."],
 ["improve",["تحسين الدقه","دقه منخفضه","ارفع الدقه","improve accuracy","low accuracy","better results"],
 "لتحسين الدقة جرّب: بيانات أكثر وأنظف، إلغاء أعمدة لا علاقة لها أو تكشف الإجابة، موازنة الفئات النادرة بأمثلة أكثر، ضبط عمق الشجرة وK ودورات الانحدار، وتغيير نسبة الاختبار والبذرة للتحقق أن النتيجة ثابتة لا صدفة تقسيم واحد.",
 "To improve accuracy try: more and cleaner data, removing irrelevant or answer-leaking columns, balancing rare classes with more examples, tuning tree depth, K and epochs, and changing test ratio/seed to confirm the result is stable, not one lucky split."],
-["connect",["ربط ذكاء","مفتاح api","api key","connect ai","own key","real ai"],
-"في أسفل لوحتي قسم «ربط ذكاء اصطناعي حقيقي»: الصق مفتاح API الخاص بك وعنوان مزوّد متوافق مع OpenAI واسم النموذج، ثم احفظ. يُحفظ المفتاح في متصفحك فقط ويُرسل لمزوّدك فقط، ولا يوجد أي مفتاح جاهز في الكود. بدونه أجيب عن المشروع وبياناتك فقط، وبصراحة أقول ذلك.",
-"At the bottom of my panel is 'Connect real AI': paste your own API key, an OpenAI-compatible base URL and a model name, then save. The key stays in your browser and goes only to your provider; no ready-made key exists in the code. Without it I answer only about this project and your data, and I say so honestly."],
+["connect",["ربط ذكاء","مفتاح api","api key","connect ai","own key","real ai","بدون مفتاح","no key","اسئله عامه","general questions"],
+"لا تحتاج أي مفتاح ولا أي ربط. أسئلة هذا المشروع وبياناتك أجيب عنها هنا مباشرة بحسابات حقيقية، والأسئلة العامة تُرسل إلى موقع صابونة AI نفسه فيجيب عنها. بيانات مشروعك تبقى على جهازك ولا تُرسل مع السؤال العام.",
+"You need no key and no setup. Questions about this project and your data I answer here directly with real computations, and general questions are sent to the Sabouna AI site itself, which answers them. Your project data stays on your device and is not sent with a general question."],
 ["log",["سجل الاحداث","event log","السجل"],
 "«سجل الأحداث الحقيقي» أسفل لوحة التحكم يوثّق ما حدث فعلاً في جلستك: تحميل البيانات، اكتمال التدريب وأفضل نموذج، التنبؤات، التصدير والاستيراد، مع وقت كل حدث.",
 "The 'Real event log' under the dashboard records what actually happened in your session: data loads, training completion and best model, predictions, exports and imports, each with its time."],
@@ -827,7 +808,7 @@ function sabAnswer(q){
   const noData=ar?"لا بيانات محمّلة بعد — حمّل CSV أو جرّب أحد المثالين أولاً، ثم اسألني وسأحسب من بياناتك الحقيقية.":"No data loaded yet — load a CSV or try an example first, then ask me and I will compute from your real data.";
   const notTrained=ar?"لم يُدرَّب أي نموذج بعد في هذه الجلسة — اضغط «درّب النماذج الأربعة وقارنها» أولاً.":"No model has been trained yet in this session — click 'Train & compare all 4 models' first.";
   if(/(من انت|اسمك|من صنعك|من طورك|من برمجك|who are you|your name|who made you|who developed you|who built you)/.test(nq))
-    return ar?"أنا صابونة AI، مساعد هذا المشروع، طوّرني المبرمج مرتضى. أجيب عن مختبر التعلّم الآلي هذا وعن بياناتك الحالية بحسابات حقيقية، وإن ربطت مفتاح API الخاص بك أستطيع تمرير الأسئلة العامة لمزوّدك.":"I am Sabouna AI, this project's assistant, developed by Programmer Mortada. I answer about this ML lab and your current data with real computations, and if you connect your own API key I can pass general questions to your provider.";
+    return ar?"أنا صابونة AI، مساعد هذا المشروع، طوّرني المطور مرتضى. أجيب عن مختبر التعلّم الآلي هذا وعن بياناتك الحالية بحسابات حقيقية هنا مباشرة، والأسئلة العامة يجيب عنها موقع صابونة AI نفسه — بدون أي مفتاح.":"I am Sabouna AI, this project's assistant, developed by Developer Mortada. I answer about this ML lab and your current data with real computations right here, and general questions are answered by the Sabouna AI site itself — no key needed.";
   if(/^(مرحبا|اهلا|هلا|سلام|hello|hi|hey)\b/.test(nq))
     return t("sabHello");
   const isHow=/(كيف|ازاي|how (do|to|can|is))/.test(nq)&&!/(كم|how many|how much)/.test(nq);
@@ -893,12 +874,9 @@ function sabAnswer(q){
   if(best&&bestScore>=2)return ar?best[2]:best[3];
   return null;
 }
-function sabFallback(){
-  const hasKey=!!localStorage.getItem("mllab-sab-key");
-  if(lang==="ar")return hasKey?"لم أجد إجابة مؤكدة في قاعدة معرفة المشروع، ومزوّد الذكاء لم يرد أيضاً. جرّب سؤالاً عن ميزة أو بياناتك، مثل: كم صف عندي؟ ما أفضل نموذج؟ كيف أصدّر النموذج؟"
-    :"بصراحة: هذا خارج ما أعرفه. أنا خبير هذا المشروع فقط بدون مفتاح AI — أجيب عن ميزاته وبياناتك الحالية. جرّب: كم صف عندي؟ ما أفضل نموذج؟ كيف أدرّب؟ أو اربط مفتاح API الخاص بك بالأسفل لأسئلة عامة.";
-  return hasKey?"I found no confident answer in the project knowledge base, and the AI provider did not answer either. Try a question about a feature or your data, e.g. how many rows do I have? What is the best model? How do I export?"
-    :"Honestly, that is outside what I know. Without an AI key I am only this project's expert — I answer about its features and your current data. Try: how many rows do I have? What is the best model? How do I train? Or connect your own API key below for general questions.";
+function sabFallback(serverError){
+  if(serverError)return String(serverError);
+  return t("sabUnavailable");
 }
 /* eye tracking: pure offset math (clamped) + smooth lerp follow */
 function sabPupilOffset(px,py,cx,cy,max){
@@ -928,14 +906,12 @@ function sabEyeMove(px,py){
 const SAB_CHIPS={
   ar:["ملخص بياناتي الحالية","كم صف عندي؟","ما أفضل نموذج؟","كيف أحمّل بياناتي؟","اشرح مصفوفة الالتباس","ماذا تعني مؤشرات لوحة التحكم؟","كيف أصدّر النموذج؟"],
   en:["Summary of my current data","How many rows do I have?","What is the best model?","How do I load my data?","Explain the confusion matrix","What do the dashboard indicators mean?","How do I export the model?"]};
-function sabAddMsg(txt,who){
+function sabAddMsg(txt,who,extraClass){
   const box=$("sabMsgs"),d=document.createElement("div");
-  d.className="sab-msg "+who;d.textContent=txt;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;
+  d.className="sab-msg "+who+(extraClass?" "+extraClass:"");d.textContent=txt;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;
 }
 function sabModeUpdate(){
-  const hasKey=!!localStorage.getItem("mllab-sab-key"),m=$("sabMode");
-  m.textContent=t(hasKey?"sabModeAI":"sabModeLocal");m.className="sab-mode"+(hasKey?" on":"");
-  $("sabKeyState").textContent=hasKey?t("sabKeySaved"):t("sabKeyNone");
+  $("sabMode").textContent=t("sabMode");
 }
 function sabApplyLang(){
   $("sabBtn").setAttribute("aria-label",t("sabOpen"));
@@ -948,39 +924,42 @@ function sabApplyLang(){
   });
   sabModeUpdate();
 }
-async function sabAskAI(q){
-  const key=localStorage.getItem("mllab-sab-key");
-  const base=(localStorage.getItem("mllab-sab-base")||"https://api.openai.com/v1").replace(/\/+$/,"");
-  const model=localStorage.getItem("mllab-sab-model")||"gpt-4o-mini";
-  const s=sabLiveState();
-  const ctx=`You are Sabouna AI, assistant inside a no-code ML lab web app by Programmer Mortada (train Logistic Regression, Decision Tree, KNN, Gaussian Naive Bayes on CSV in the browser; results dashboard, confusion matrix, permutation importance, predict, export/import model). Current live state: rows=${s.rows}, cols=${s.cols}, classes=${s.classes}, missingPct=${s.missingPct===null?"n/a":s.missingPct.toFixed(1)}, bestAccuracy=${s.bestAcc===null?"not trained":sabPct(s.bestAcc)}, runs=${s.runs}, predictions=${s.preds}. Answer concisely in ${lang==="ar"?"Arabic":"English"}.`;
-  const res=await fetch(base+"/chat/completions",{method:"POST",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
-    body:JSON.stringify({model,messages:[{role:"system",content:ctx},{role:"user",content:q}]})});
-  if(!res.ok)throw new Error("HTTP "+res.status);
-  const j=await res.json();
-  const txt=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
-  if(!txt)throw new Error(lang==="ar"?"رد فارغ من المزوّد":"empty reply from provider");
-  return txt;
+const SAB_ENDPOINT="https://sabouna-ai-production.up.railway.app/api/assistant/chat";
+const SAB_PROJECT="مختبر التعلّم الآلي بدون كود | No-Code ML Lab";
+let sabHistory=[];
+function sabPushHistory(role,content){
+  sabHistory.push({role,content:String(content)});
+  if(sabHistory.length>20)sabHistory=sabHistory.slice(-20);
+}
+async function sabAskSite(q,history){
+  let res;
+  try{
+    res=await fetch(SAB_ENDPOINT,{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:q,project:SAB_PROJECT,lang:lang==="ar"?"ar":"en",history:(history||[]).slice(-10)})});
+  }catch(e){throw new Error(t("sabUnavailable"))}
+  let j=null;try{j=await res.json()}catch(e){}
+  if(!res.ok)throw new Error(j&&j.error?String(j.error):t("sabUnavailable"));
+  if(j&&j.reply)return String(j.reply);
+  throw new Error(j&&j.error?String(j.error):t("sabUnavailable"));
 }
 async function sabAsk(q){
   q=String(q||"").trim();if(!q)return;
+  const history=sabHistory.slice(-10);
   sabAddMsg(q,"user");$("sabInput").value="";
+  sabPushHistory("user",q);
   const local=sabAnswer(q);
-  if(local){sabAddMsg(local,"bot");return}
-  if(localStorage.getItem("mllab-sab-key")){
-    const wait=sabAddMsg(t("sabThinking"),"bot");
-    try{wait.textContent=await sabAskAI(q)}
-    catch(e){wait.textContent=t("sabAiError")+": "+String(e&&e.message||e)+"\n"+sabFallback()}
-    $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return;
-  }
-  sabAddMsg(sabFallback(),"bot");
+  if(local){sabAddMsg(local,"bot");sabPushHistory("assistant",local);return}
+  const wait=sabAddMsg(t("sabThinking"),"bot","thinking");
+  let reply;
+  try{reply=await sabAskSite(q,history)}
+  catch(e){reply=sabFallback(e&&e.message&&e.message!==t("sabUnavailable")?e.message:null)}
+  wait.className="sab-msg bot";wait.textContent=reply;
+  sabPushHistory("assistant",reply);
+  $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
 }
 function sabInit(){
   const panel=$("sabPanel"),btn=$("sabBtn");
-  const savedBase=localStorage.getItem("mllab-sab-base"),savedModel=localStorage.getItem("mllab-sab-model");
-  if(savedBase)$("sabBase").value=savedBase;
-  if(savedModel)$("sabModel").value=savedModel;
   btn.onclick=()=>{
     const open=panel.classList.toggle("open");
     btn.setAttribute("aria-expanded",open?"true":"false");
@@ -990,20 +969,12 @@ function sabInit(){
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))$("sabClose").onclick()});
   $("sabSend").onclick=()=>sabAsk($("sabInput").value);
   $("sabInput").addEventListener("keydown",e=>{if(e.key==="Enter")sabAsk($("sabInput").value)});
-  $("sabSaveKey").onclick=()=>{
-    const key=$("sabKey").value.trim();
-    localStorage.setItem("mllab-sab-base",$("sabBase").value.trim()||"https://api.openai.com/v1");
-    localStorage.setItem("mllab-sab-model",$("sabModel").value.trim());
-    if(key)localStorage.setItem("mllab-sab-key",key);
-    $("sabKey").value="";sabModeUpdate();
-  };
-  $("sabClearKey").onclick=()=>{localStorage.removeItem("mllab-sab-key");$("sabKey").value="";sabModeUpdate();$("sabKeyState").textContent=t("sabKeyCleared")};
   window.addEventListener("mousemove",e=>sabEyeMove(e.clientX,e.clientY),{passive:true});
   window.addEventListener("touchmove",e=>{const t0=e.touches&&e.touches[0];if(t0)sabEyeMove(t0.clientX,t0.clientY)},{passive:true});
   sabAddMsg(t("sabHello"),"bot");
 }
 sabInit();
-if(typeof globalThis!=="undefined")globalThis.SabounaAssistant={answer:sabAnswer,pupilOffset:sabPupilOffset,fallback:sabFallback};
+if(typeof globalThis!=="undefined")globalThis.SabounaAssistant={answer:sabAnswer,pupilOffset:sabPupilOffset,fallback:sabFallback,ask:sabAsk,askSite:sabAskSite,history:()=>sabHistory.slice(),endpoint:SAB_ENDPOINT};
 
 applyLang();
 const saved=localStorage.getItem("mllab-csv");

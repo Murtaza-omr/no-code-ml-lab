@@ -14,14 +14,14 @@
 
 # 🧠 مختبر التعلّم الآلي بدون كود | No-Code ML Lab
 
-**المبرمج مرتضى · Programmer Mortada**
+**المطور مرتضى · Developer Mortada**
 
 ## الوصف (عربي)
 مشروع هندسة ذكاء اصطناعي حقيقي: ارفع بياناتك الحقيقية بصيغة CSV ودرّب 4 نماذج تعلّم آلي حقيقية داخل متصفحك — انحدار لوجستي (Softmax + Gradient Descent)، شجرة قرار CART (Gini)، ‏KNN، وGaussian Naive Bayes — وقارنها بدقة وPrecision وRecall وF1 ومصفوفة التباس محسوبة على بيانات اختبار لم يرها النموذج، مع لوحة تحكم (صفوف، أعمدة، فئات، قيم مفقودة، أفضل دقة، زمن التدريب، عدد التنبؤات)، رسوم توازن الفئات ودقة النماذج وأهمية المدخلات (Permutation Importance)، تنبؤ ببيانات جديدة مع احتمالات كل فئة، وتصدير النموذج JSON واستيراده وتصدير تنبؤات الاختبار CSV. كل شيء يعمل محلياً — بياناتك لا تغادر جهازك.
 
 هذا النوع (No-Code AutoML مثل Teachable Machine وAutoML) منتشر في أمريكا وأوروبا ونادر جداً بالعربية في الشرق الأوسط.
 
-**رابط المعاينة:** يُضاف بعد النشر على GitHub Pages (بموافقة المبرمج مرتضى).
+**رابط المعاينة:** يُضاف بعد النشر على GitHub Pages (بموافقة المطور مرتضى).
 
 ## طريقة الاستخدام (عربي)
 1. افتح الرابط، والصق بيانات CSV أو ارفع ملفاً (الصف الأول أسماء الأعمدة). أو اضغط أحد مثالي التجربة المُعلَّمين بوضوح.
@@ -41,7 +41,7 @@ A real AI-engineering project: upload your real CSV data and train 4 real machin
 
 No-code AutoML tools like Teachable Machine are common in the US and Europe and rare in Arabic across the Middle East.
 
-**Preview link:** added after GitHub Pages publishing (with Programmer Mortada's approval).
+**Preview link:** added after GitHub Pages publishing (with Developer Mortada's approval).
 
 ## How to use (English)
 1. Open the link, paste CSV data or upload a file (first row = column names), or click a clearly-labelled example.
@@ -56,7 +56,7 @@ Honest limits: classification only (2–20 classes), text columns one-hot encode
 
 ---
 
-**الاعتماد | Credit:** المبرمج مرتضى · Programmer Mortada
+**الاعتماد | Credit:** المطور مرتضى · Developer Mortada
 تمت ترقية لوحة التحكم الحية والتصميم والحركات المتحركة | Live dashboard, design and animation upgraded.
 أُضيف مساعد «صابونة AI» داخل التطبيق (كرة حمراء بعينين تتبعان المؤشر، يجيب عن المشروع وبياناتك الحقيقية، مع خيار ربط مفتاح AI الخاص بك) | Added the in-app «Sabouna AI» assistant (red ball with pointer-tracking eyes, answers about the project and your real data, optional connect-your-own-AI-key).
 
@@ -64,9 +64,9 @@ Honest limits: classification only (2–20 classes), text columns one-hot encode
 
 ## 🔎 كلمات بحث | Keywords
 
-**English:** no-code machine learning, train ML models in browser, CSV classifier, logistic regression, decision tree, KNN, naive Bayes, confusion matrix, Arabic RTL, bilingual web app, real dashboard, Sabouna AI assistant, Programmer Mortada.
+**English:** no-code machine learning, train ML models in browser, CSV classifier, logistic regression, decision tree, KNN, naive Bayes, confusion matrix, Arabic RTL, bilingual web app, real dashboard, Sabouna AI assistant, Developer Mortada.
 
-**بالعربي:** تعلم آلي بدون كود، تدريب نماذج بالمتصفح، تصنيف CSV، مصفوفة التباس، تطبيق ويب عربي إنجليزي، لوحة تحكم حقيقية، مساعد صابونة AI، المبرمج مرتضى.
+**بالعربي:** تعلم آلي بدون كود، تدريب نماذج بالمتصفح، تصنيف CSV، مصفوفة التباس، تطبيق ويب عربي إنجليزي، لوحة تحكم حقيقية، مساعد صابونة AI، المطور مرتضى.
 
 **Topics:** `machine-learning · no-code · automl · classification · csv · logistic-regression · decision-tree · knn · arabic`
 
